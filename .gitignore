@@ -15,3 +15,6 @@ wheels/
 frontend/node_modules/
 frontend/dist/
 frontend/*.tsbuildinfo
+
+.idea/
+INSTRUCTIONS.md
