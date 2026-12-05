@@ -1,0 +1,11 @@
+{
+  "services": ["api-gateway", "authentication", "order", "payment", "database", "cache"],
+  "edges": [
+    {"from": "api-gateway", "to": "authentication"},
+    {"from": "api-gateway", "to": "order"},
+    {"from": "order", "to": "payment"},
+    {"from": "payment", "to": "database"},
+    {"from": "order", "to": "database"},
+    {"from": "order", "to": "cache"}
+  ]
+}

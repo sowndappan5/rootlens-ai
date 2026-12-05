@@ -1,0 +1,8 @@
+{
+  "scenario_id": "configuration_failure",
+  "known_injected_failure": "Application configuration failure",
+  "affected_service": null,
+  "incident_start": "2026-01-01T00:02:00Z",
+  "expected_propagation_path": [],
+  "synthetic": true
+}

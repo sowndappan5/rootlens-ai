@@ -1,0 +1,17 @@
+name: Research proposal
+description: Propose an algorithm or benchmark contribution
+labels: ["research"]
+body:
+  - type: textarea
+    attributes:
+      label: Research question
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Baseline and hypothesis
+  - type: textarea
+    attributes:
+      label: Reproducible evaluation plan
+    validations:
+      required: true

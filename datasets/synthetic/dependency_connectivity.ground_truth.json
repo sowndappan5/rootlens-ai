@@ -1,0 +1,8 @@
+{
+  "scenario_id": "dependency_connectivity",
+  "known_injected_failure": "Dependency connectivity failure",
+  "affected_service": null,
+  "incident_start": "2026-01-01T00:02:00Z",
+  "expected_propagation_path": [],
+  "synthetic": true
+}

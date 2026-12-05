@@ -1,0 +1,294 @@
+{
+  "scenario_id": "multiple_failures",
+  "synthetic": true,
+  "records": [
+    {
+      "event_id": "multiple_failures-0001",
+      "timestamp": "2026-01-01T00:00:00Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0002",
+      "timestamp": "2026-01-01T00:00:10Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0003",
+      "timestamp": "2026-01-01T00:00:20Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0004",
+      "timestamp": "2026-01-01T00:00:30Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0005",
+      "timestamp": "2026-01-01T00:00:40Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0006",
+      "timestamp": "2026-01-01T00:00:50Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0007",
+      "timestamp": "2026-01-01T00:01:00Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0008",
+      "timestamp": "2026-01-01T00:01:10Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0009",
+      "timestamp": "2026-01-01T00:01:20Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0010",
+      "timestamp": "2026-01-01T00:01:30Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0011",
+      "timestamp": "2026-01-01T00:01:40Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0012",
+      "timestamp": "2026-01-01T00:01:50Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0013",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0014",
+      "timestamp": "2026-01-01T00:02:06Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0015",
+      "timestamp": "2026-01-01T00:02:13Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0016",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0017",
+      "timestamp": "2026-01-01T00:02:21Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0018",
+      "timestamp": "2026-01-01T00:02:22Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0019",
+      "timestamp": "2026-01-01T00:02:29Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0020",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0021",
+      "timestamp": "2026-01-01T00:02:37Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0022",
+      "timestamp": "2026-01-01T00:02:38Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0023",
+      "timestamp": "2026-01-01T00:02:45Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0024",
+      "timestamp": "2026-01-01T00:02:46Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0025",
+      "timestamp": "2026-01-01T00:02:53Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0026",
+      "timestamp": "2026-01-01T00:02:54Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0027",
+      "timestamp": "2026-01-01T00:03:01Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0028",
+      "timestamp": "2026-01-01T00:03:02Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0029",
+      "timestamp": "2026-01-01T00:03:09Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0030",
+      "timestamp": "2026-01-01T00:03:10Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0031",
+      "timestamp": "2026-01-01T00:03:17Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-0032",
+      "timestamp": "2026-01-01T00:03:18Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    }
+  ]
+}
