@@ -1,0 +1,321 @@
+{
+  "scenario_id": "unseen_failure",
+  "synthetic": true,
+  "records": [
+    {
+      "event_id": "unseen_failure-2026-0001",
+      "timestamp": "2026-01-01T00:00:01Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0002",
+      "timestamp": "2026-01-01T00:00:11Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0003",
+      "timestamp": "2026-01-01T00:00:19Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0004",
+      "timestamp": "2026-01-01T00:00:29Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0005",
+      "timestamp": "2026-01-01T00:00:39Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0006",
+      "timestamp": "2026-01-01T00:00:49Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0007",
+      "timestamp": "2026-01-01T00:01:00Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0008",
+      "timestamp": "2026-01-01T00:01:10Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0009",
+      "timestamp": "2026-01-01T00:01:21Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0010",
+      "timestamp": "2026-01-01T00:01:29Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0011",
+      "timestamp": "2026-01-01T00:01:39Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0012",
+      "timestamp": "2026-01-01T00:01:49Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0013",
+      "timestamp": "2025-12-31T23:59:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0014",
+      "timestamp": "2026-01-01T00:00:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0015",
+      "timestamp": "2026-01-01T00:01:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0016",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0017",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0018",
+      "timestamp": "2026-01-01T00:02:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0019",
+      "timestamp": "2026-01-01T00:02:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0020",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0021",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0022",
+      "timestamp": "2026-01-01T00:02:10Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0023",
+      "timestamp": "2026-01-01T00:02:16Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0024",
+      "timestamp": "2026-01-01T00:02:23Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0025",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0026",
+      "timestamp": "2026-01-01T00:02:36Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0027",
+      "timestamp": "2026-01-01T00:02:41Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0028",
+      "timestamp": "2026-01-01T00:02:46Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0029",
+      "timestamp": "2026-01-01T00:02:53Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0030",
+      "timestamp": "2026-01-01T00:02:58Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0031",
+      "timestamp": "2026-01-01T00:03:06Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0032",
+      "timestamp": "2026-01-01T00:03:11Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0033",
+      "timestamp": "2026-01-01T00:03:18Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0034",
+      "timestamp": "2026-01-01T00:03:23Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "unseen_failure-2026-0035",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "queue",
+      "severity": "ERROR",
+      "message": "consumer lag grew while messages remained unacknowledged",
+      "trace_id": null,
+      "source": "synthetic"
+    }
+  ]
+}

@@ -33,3 +33,14 @@ def test_extreme_timestamp_and_excessive_json_nesting_are_reported():
     )
     assert nesting_issues[0].code == "nesting_limit"
     assert timestamp_issues[0].code == "invalid_record"
+
+
+def test_brackets_inside_json_strings_do_not_count_as_nesting():
+    message = "[" * 300
+    events, issues = ingest_text(
+        '{"timestamp":"2026-01-01T00:00:00Z","service_name":"worker","message":"'
+        + message
+        + '"}'
+    )
+    assert not issues
+    assert events[0].message == message

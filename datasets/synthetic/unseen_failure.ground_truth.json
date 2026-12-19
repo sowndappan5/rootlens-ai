@@ -1,0 +1,8 @@
+{
+  "scenario_id": "unseen_failure",
+  "expected_root_causes": [],
+  "expected_root_cause_services": [],
+  "incident_start": "2026-01-01T00:02:00Z",
+  "synthetic": true,
+  "wording_split": "development"
+}
