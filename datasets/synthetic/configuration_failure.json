@@ -3,8 +3,8 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "configuration_failure-0001",
-      "timestamp": "2026-01-01T00:00:00Z",
+      "event_id": "configuration_failure-2026-0001",
+      "timestamp": "2026-01-01T00:00:01Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "configuration_failure-2026-0002",
+      "timestamp": "2026-01-01T00:00:11Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0003",
+      "event_id": "configuration_failure-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,8 +30,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0004",
-      "timestamp": "2026-01-01T00:00:30Z",
+      "event_id": "configuration_failure-2026-0004",
+      "timestamp": "2026-01-01T00:00:29Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -39,7 +39,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0005",
+      "event_id": "configuration_failure-2026-0005",
       "timestamp": "2026-01-01T00:00:40Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "configuration_failure-2026-0006",
+      "timestamp": "2026-01-01T00:00:51Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,8 +57,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0007",
-      "timestamp": "2026-01-01T00:01:00Z",
+      "event_id": "configuration_failure-2026-0007",
+      "timestamp": "2026-01-01T00:01:01Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -66,8 +66,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
+      "event_id": "configuration_failure-2026-0008",
+      "timestamp": "2026-01-01T00:01:11Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -75,8 +75,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
+      "event_id": "configuration_failure-2026-0009",
+      "timestamp": "2026-01-01T00:01:19Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -84,8 +84,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0010",
-      "timestamp": "2026-01-01T00:01:30Z",
+      "event_id": "configuration_failure-2026-0010",
+      "timestamp": "2026-01-01T00:01:31Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -93,8 +93,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0011",
-      "timestamp": "2026-01-01T00:01:40Z",
+      "event_id": "configuration_failure-2026-0011",
+      "timestamp": "2026-01-01T00:01:41Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -102,8 +102,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0012",
-      "timestamp": "2026-01-01T00:01:50Z",
+      "event_id": "configuration_failure-2026-0012",
+      "timestamp": "2026-01-01T00:01:51Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -111,83 +111,164 @@
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0013",
-      "timestamp": "2026-01-01T00:02:05Z",
+      "event_id": "configuration_failure-2026-0013",
+      "timestamp": "2026-01-01T00:00:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0014",
+      "timestamp": "2026-01-01T00:00:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0015",
+      "timestamp": "2026-01-01T00:00:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0016",
+      "timestamp": "2026-01-01T00:01:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0017",
+      "timestamp": "2026-01-01T00:01:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0018",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0019",
+      "timestamp": "2026-01-01T00:02:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0020",
+      "timestamp": "2026-01-01T00:03:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0021",
+      "timestamp": "2026-01-01T00:02:06Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0014",
-      "timestamp": "2026-01-01T00:02:15Z",
+      "event_id": "configuration_failure-2026-0022",
+      "timestamp": "2026-01-01T00:02:14Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0015",
+      "event_id": "configuration_failure-2026-0023",
       "timestamp": "2026-01-01T00:02:25Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0016",
-      "timestamp": "2026-01-01T00:02:35Z",
+      "event_id": "configuration_failure-2026-0024",
+      "timestamp": "2026-01-01T00:02:34Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0017",
+      "event_id": "configuration_failure-2026-0025",
       "timestamp": "2026-01-01T00:02:45Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0018",
-      "timestamp": "2026-01-01T00:02:55Z",
+      "event_id": "configuration_failure-2026-0026",
+      "timestamp": "2026-01-01T00:02:54Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0019",
-      "timestamp": "2026-01-01T00:03:05Z",
+      "event_id": "configuration_failure-2026-0027",
+      "timestamp": "2026-01-01T00:03:04Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0020",
-      "timestamp": "2026-01-01T00:03:15Z",
+      "event_id": "configuration_failure-2026-0028",
+      "timestamp": "2026-01-01T00:03:16Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "configuration_failure-0021",
-      "timestamp": "2026-01-01T00:03:25Z",
+      "event_id": "configuration_failure-2026-0029",
+      "timestamp": "2026-01-01T00:03:26Z",
       "service_name": "payment",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "application configuration invalid: currency mode missing",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "configuration_failure-2026-0030",
+      "timestamp": "2026-01-01T00:03:41Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "payment processing unavailable",
       "trace_id": null,
       "source": "synthetic"
     }

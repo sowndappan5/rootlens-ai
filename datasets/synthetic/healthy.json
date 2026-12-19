@@ -3,7 +3,7 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "healthy-0001",
+      "event_id": "healthy-2026-0001",
       "timestamp": "2026-01-01T00:00:00Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "healthy-2026-0002",
+      "timestamp": "2026-01-01T00:00:11Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0003",
+      "event_id": "healthy-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,7 +30,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0004",
+      "event_id": "healthy-2026-0004",
       "timestamp": "2026-01-01T00:00:30Z",
       "service_name": "database",
       "severity": "INFO",
@@ -39,8 +39,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0005",
-      "timestamp": "2026-01-01T00:00:40Z",
+      "event_id": "healthy-2026-0005",
+      "timestamp": "2026-01-01T00:00:41Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "healthy-2026-0006",
+      "timestamp": "2026-01-01T00:00:49Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,8 +57,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0007",
-      "timestamp": "2026-01-01T00:01:00Z",
+      "event_id": "healthy-2026-0007",
+      "timestamp": "2026-01-01T00:00:59Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -66,8 +66,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
+      "event_id": "healthy-2026-0008",
+      "timestamp": "2026-01-01T00:01:09Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -75,8 +75,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
+      "event_id": "healthy-2026-0009",
+      "timestamp": "2026-01-01T00:01:21Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -84,8 +84,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0010",
-      "timestamp": "2026-01-01T00:01:30Z",
+      "event_id": "healthy-2026-0010",
+      "timestamp": "2026-01-01T00:01:29Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -93,8 +93,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0011",
-      "timestamp": "2026-01-01T00:01:40Z",
+      "event_id": "healthy-2026-0011",
+      "timestamp": "2026-01-01T00:01:41Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -102,7 +102,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0012",
+      "event_id": "healthy-2026-0012",
       "timestamp": "2026-01-01T00:01:50Z",
       "service_name": "database",
       "severity": "INFO",
@@ -111,7 +111,79 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0013",
+      "event_id": "healthy-2026-0013",
+      "timestamp": "2025-12-31T23:59:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0014",
+      "timestamp": "2026-01-01T00:00:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0015",
+      "timestamp": "2026-01-01T00:01:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0016",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0017",
+      "timestamp": "2026-01-01T00:02:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0018",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0019",
+      "timestamp": "2026-01-01T00:03:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0020",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "healthy-2026-0021",
       "timestamp": "2026-01-01T00:02:00Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -120,8 +192,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0014",
-      "timestamp": "2026-01-01T00:02:15Z",
+      "event_id": "healthy-2026-0022",
+      "timestamp": "2026-01-01T00:02:14Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "health check passed",
@@ -129,7 +201,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0015",
+      "event_id": "healthy-2026-0023",
       "timestamp": "2026-01-01T00:02:30Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -138,7 +210,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0016",
+      "event_id": "healthy-2026-0024",
       "timestamp": "2026-01-01T00:02:45Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -147,8 +219,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0017",
-      "timestamp": "2026-01-01T00:03:00Z",
+      "event_id": "healthy-2026-0025",
+      "timestamp": "2026-01-01T00:02:59Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "health check passed",
@@ -156,8 +228,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0018",
-      "timestamp": "2026-01-01T00:03:15Z",
+      "event_id": "healthy-2026-0026",
+      "timestamp": "2026-01-01T00:03:16Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "health check passed",
@@ -165,8 +237,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0019",
-      "timestamp": "2026-01-01T00:03:30Z",
+      "event_id": "healthy-2026-0027",
+      "timestamp": "2026-01-01T00:03:29Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "health check passed",
@@ -174,7 +246,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "healthy-0020",
+      "event_id": "healthy-2026-0028",
       "timestamp": "2026-01-01T00:03:45Z",
       "service_name": "api-gateway",
       "severity": "INFO",

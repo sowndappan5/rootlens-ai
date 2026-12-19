@@ -8,7 +8,7 @@ import networkx as nx
 
 
 class DependencyGraph:
-    """Directed graph where each edge means upstream -> downstream."""
+    """Directed graph where `service -> dependency` means the service calls that dependency."""
 
     def __init__(self, edges: Iterable[tuple[str, str]] = ()) -> None:
         self.graph = nx.DiGraph()
@@ -24,17 +24,18 @@ class DependencyGraph:
         return graph
 
     def proximity(self, candidate: str, affected_services: Iterable[str]) -> float:
-        affected = set(affected_services)
-        if candidate in affected:
-            return 1.0
-        best = 0
+        affected = set(affected_services) - {candidate}
+        if not affected:
+            return 0.0
+        support = 0.0
         for affected_service in affected:
             try:
-                distance = nx.shortest_path_length(self.graph, candidate, affected_service)
-                best = max(best, 1 if distance <= 2 else 0)
+                distance = nx.shortest_path_length(self.graph, affected_service, candidate)
+                if 1 <= distance <= 2:
+                    support += 1 / distance
             except (nx.NetworkXNoPath, nx.NodeNotFound):
                 pass
-        return float(best)
+        return min(1.0, support / len(affected))
 
     def relationships(self) -> list[dict]:
         return [{"from": source, "to": target} for source, target in self.graph.edges()]

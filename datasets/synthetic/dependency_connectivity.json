@@ -3,7 +3,7 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "dependency_connectivity-0001",
+      "event_id": "dependency_connectivity-2026-0001",
       "timestamp": "2026-01-01T00:00:00Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "dependency_connectivity-2026-0002",
+      "timestamp": "2026-01-01T00:00:09Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0003",
+      "event_id": "dependency_connectivity-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,8 +30,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0004",
-      "timestamp": "2026-01-01T00:00:30Z",
+      "event_id": "dependency_connectivity-2026-0004",
+      "timestamp": "2026-01-01T00:00:29Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -39,8 +39,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0005",
-      "timestamp": "2026-01-01T00:00:40Z",
+      "event_id": "dependency_connectivity-2026-0005",
+      "timestamp": "2026-01-01T00:00:41Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "dependency_connectivity-2026-0006",
+      "timestamp": "2026-01-01T00:00:49Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,7 +57,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0007",
+      "event_id": "dependency_connectivity-2026-0007",
       "timestamp": "2026-01-01T00:01:00Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -66,8 +66,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
+      "event_id": "dependency_connectivity-2026-0008",
+      "timestamp": "2026-01-01T00:01:11Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -75,8 +75,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
+      "event_id": "dependency_connectivity-2026-0009",
+      "timestamp": "2026-01-01T00:01:21Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -84,7 +84,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0010",
+      "event_id": "dependency_connectivity-2026-0010",
       "timestamp": "2026-01-01T00:01:30Z",
       "service_name": "order",
       "severity": "INFO",
@@ -93,8 +93,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0011",
-      "timestamp": "2026-01-01T00:01:40Z",
+      "event_id": "dependency_connectivity-2026-0011",
+      "timestamp": "2026-01-01T00:01:41Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -102,8 +102,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0012",
-      "timestamp": "2026-01-01T00:01:50Z",
+      "event_id": "dependency_connectivity-2026-0012",
+      "timestamp": "2026-01-01T00:01:51Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -111,8 +111,80 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0013",
-      "timestamp": "2026-01-01T00:02:05Z",
+      "event_id": "dependency_connectivity-2026-0013",
+      "timestamp": "2026-01-01T00:00:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0014",
+      "timestamp": "2026-01-01T00:00:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0015",
+      "timestamp": "2026-01-01T00:01:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0016",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0017",
+      "timestamp": "2026-01-01T00:01:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0018",
+      "timestamp": "2026-01-01T00:02:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0019",
+      "timestamp": "2026-01-01T00:03:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0020",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0021",
+      "timestamp": "2026-01-01T00:02:06Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -120,8 +192,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0014",
-      "timestamp": "2026-01-01T00:02:09Z",
+      "event_id": "dependency_connectivity-2026-0022",
+      "timestamp": "2026-01-01T00:02:10Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -129,7 +201,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0015",
+      "event_id": "dependency_connectivity-2026-0023",
       "timestamp": "2026-01-01T00:02:13Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
@@ -138,8 +210,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0016",
-      "timestamp": "2026-01-01T00:02:17Z",
+      "event_id": "dependency_connectivity-2026-0024",
+      "timestamp": "2026-01-01T00:02:18Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -147,8 +219,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0017",
-      "timestamp": "2026-01-01T00:02:21Z",
+      "event_id": "dependency_connectivity-2026-0025",
+      "timestamp": "2026-01-01T00:02:20Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -156,7 +228,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0018",
+      "event_id": "dependency_connectivity-2026-0026",
       "timestamp": "2026-01-01T00:02:25Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
@@ -165,8 +237,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0019",
-      "timestamp": "2026-01-01T00:02:29Z",
+      "event_id": "dependency_connectivity-2026-0027",
+      "timestamp": "2026-01-01T00:02:30Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -174,8 +246,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0020",
-      "timestamp": "2026-01-01T00:02:33Z",
+      "event_id": "dependency_connectivity-2026-0028",
+      "timestamp": "2026-01-01T00:02:34Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -183,8 +255,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0021",
-      "timestamp": "2026-01-01T00:02:37Z",
+      "event_id": "dependency_connectivity-2026-0029",
+      "timestamp": "2026-01-01T00:02:36Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -192,8 +264,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0022",
-      "timestamp": "2026-01-01T00:02:41Z",
+      "event_id": "dependency_connectivity-2026-0030",
+      "timestamp": "2026-01-01T00:02:40Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -201,7 +273,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0023",
+      "event_id": "dependency_connectivity-2026-0031",
       "timestamp": "2026-01-01T00:02:45Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
@@ -210,7 +282,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0024",
+      "event_id": "dependency_connectivity-2026-0032",
       "timestamp": "2026-01-01T00:02:49Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
@@ -219,8 +291,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0025",
-      "timestamp": "2026-01-01T00:02:53Z",
+      "event_id": "dependency_connectivity-2026-0033",
+      "timestamp": "2026-01-01T00:02:52Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -228,8 +300,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0026",
-      "timestamp": "2026-01-01T00:02:57Z",
+      "event_id": "dependency_connectivity-2026-0034",
+      "timestamp": "2026-01-01T00:02:56Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -237,8 +309,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0027",
-      "timestamp": "2026-01-01T00:03:01Z",
+      "event_id": "dependency_connectivity-2026-0035",
+      "timestamp": "2026-01-01T00:03:00Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -246,8 +318,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0028",
-      "timestamp": "2026-01-01T00:03:05Z",
+      "event_id": "dependency_connectivity-2026-0036",
+      "timestamp": "2026-01-01T00:03:06Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -255,7 +327,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0029",
+      "event_id": "dependency_connectivity-2026-0037",
       "timestamp": "2026-01-01T00:03:09Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
@@ -264,8 +336,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0030",
-      "timestamp": "2026-01-01T00:03:13Z",
+      "event_id": "dependency_connectivity-2026-0038",
+      "timestamp": "2026-01-01T00:03:12Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -273,8 +345,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0031",
-      "timestamp": "2026-01-01T00:03:17Z",
+      "event_id": "dependency_connectivity-2026-0039",
+      "timestamp": "2026-01-01T00:03:16Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",
@@ -282,8 +354,35 @@
       "source": "synthetic"
     },
     {
-      "event_id": "dependency_connectivity-0032",
+      "event_id": "dependency_connectivity-2026-0040",
       "timestamp": "2026-01-01T00:03:21Z",
+      "service_name": "api-gateway",
+      "severity": "ERROR",
+      "message": "dependency connectivity failure connecting to order",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0041",
+      "timestamp": "2026-01-01T00:03:25Z",
+      "service_name": "api-gateway",
+      "severity": "ERROR",
+      "message": "dependency connectivity failure connecting to order",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0042",
+      "timestamp": "2026-01-01T00:03:30Z",
+      "service_name": "api-gateway",
+      "severity": "ERROR",
+      "message": "dependency connectivity failure connecting to order",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "dependency_connectivity-2026-0043",
+      "timestamp": "2026-01-01T00:03:34Z",
       "service_name": "api-gateway",
       "severity": "ERROR",
       "message": "dependency connectivity failure connecting to order",

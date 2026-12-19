@@ -1,16 +1,35 @@
 from __future__ import annotations
 
+import re
+
 from rootlens.anomaly_detection.detector import Anomaly
 from rootlens.schemas.results import Candidate, Evidence, FactorScores
 
-CAUSE_PATTERNS = (
-    ("pool", "Database connection pool exhaustion"),
-    ("database", "Database connection pool exhaustion"),
-    ("timeout", "Payment service timeout"),
-    ("cache", "Cache failure"),
-    ("authentication", "Authentication service failure"),
-    ("connect", "Dependency connectivity failure"),
-    ("config", "Application configuration failure"),
+CAUSE_RULES = (
+    (
+        "Database connection pool exhaustion",
+        re.compile(r"\b(?:connection|db)\s+pool\s+(?:is\s+)?(?:exhausted|saturated|full)\b", re.IGNORECASE),
+    ),
+    (
+        "Payment service timeout",
+        re.compile(r"\bpayment\s+(?:(?:service|request)\s+)?timeout\b", re.IGNORECASE),
+    ),
+    (
+        "Cache failure",
+        re.compile(r"\bcache\b.*\b(?:connection refused|unavailable|read failure)\b", re.IGNORECASE),
+    ),
+    (
+        "Authentication service failure",
+        re.compile(r"\bauthentication\b.*\b(?:rejected|unavailable|failure|failed)\b", re.IGNORECASE),
+    ),
+    (
+        "Dependency connectivity failure",
+        re.compile(r"\bdependency connectivity failure\b|\bdependency connection refused\b", re.IGNORECASE),
+    ),
+    (
+        "Application configuration failure",
+        re.compile(r"\bconfiguration\b.*\b(?:invalid|missing|not set)\b", re.IGNORECASE),
+    ),
 )
 
 
@@ -35,11 +54,17 @@ class Ranker:
         candidates = []
         for anomaly in anomalies:
             service, template = anomaly.group_key
-            matching = [group for group in groups if (group["service_name"], group["event_template"]) == anomaly.group_key]
+            matching = [
+                group for group in groups
+                if (group["service_name"], group["event_template"]) == anomaly.group_key
+            ]
             if not matching:
                 continue
             group = matching[0]
-            severity = {"TRACE": 0.0, "DEBUG": 0.1, "INFO": 0.2, "WARNING": 0.5, "ERROR": 0.8, "CRITICAL": 1.0}[group["severity"]]
+            severity = {
+                "TRACE": 0.0, "DEBUG": 0.1, "INFO": 0.2, "WARNING": 0.5,
+                "ERROR": 0.8, "CRITICAL": 1.0,
+            }[group["severity"]]
             frequency = min(1.0, group["count"] / 20.0)
             precedence = temporal.get(anomaly.group_key, 0.0)
             proximity = graph.proximity(service, affected_services)
@@ -69,16 +94,18 @@ class Ranker:
                 factors=factors,
                 evidence=[evidence],
                 contradictory_evidence=[],
-                explanation=f"Ranked as a probable candidate because it shows a {anomaly.reason} "
-                            "and is temporally or structurally related to affected services. "
-                            "This is a heuristic, not a calibrated probability.",
+                explanation=(
+                    f"Ranked as a probable candidate because it shows {anomaly.reason}. "
+                    "Dependency proximity reflects affected callers that depend on this service. "
+                    "This is a heuristic, not a calibrated probability."
+                ),
             ))
         return sorted(candidates, key=lambda candidate: candidate.score, reverse=True)
 
 
 def infer_cause(service: str, template: str) -> str:
-    text = f"{service} {template}".lower()
-    for pattern, cause in CAUSE_PATTERNS:
-        if pattern in text:
-            return cause
-    return f"Unclassified failure originating in {service}"
+    text = f"{service} {template}"
+    for label, pattern in CAUSE_RULES:
+        if pattern.search(text):
+            return label
+    return f"Unclassified abnormal pattern in {service}"

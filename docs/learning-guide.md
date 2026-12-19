@@ -10,7 +10,7 @@ Failure may propagate from a database or dependency to upstream callers. That pr
 
 ## Anomaly detection
 
-A rolling baseline compares recent behavior against a reference period. Median and robust deviation methods tolerate outliers. The MVP uses a midpoint error-frequency ratio for simplicity.
+The hardened MVP uses fixed-width 30-second bins. For one service/template, it calculates the median and median absolute deviation (MAD) among bins excluding the peak bin. A repeated peak must beat both a minimum excess and the robust deviation threshold. At least four bins and repeated evidence are required; short inputs abstain. A MAD-derived score is still a heuristic, not confidence.
 
 ## Temporal correlation
 
@@ -18,7 +18,7 @@ Temporal ordering can narrow candidates but clock skew and queue delays can reve
 
 ## Dependency graphs
 
-NetworkX represents a graph with directed edges from upstream to downstream. Shortest paths help describe proximity; cycles and disconnected components require careful interpretation.
+NetworkX uses edges from caller to dependency. A candidate dependency can be supported by impacted callers with a directed path to it. Self-membership is excluded. Reachability is topology compatibility, not proof of causation.
 
 ## Root cause localization
 
@@ -34,4 +34,4 @@ Top-1, Top-3, MRR, false-positive rate, abstention, latency, and traceability an
 
 ## Agentic investigation
 
-Future agents should use bounded, read-only tools, verify candidates, seek contradictory evidence, and abstain when evidence is insufficient.
+Future agents should use bounded, read-only tools, verify candidates, seek contradictory evidence, and abstain when evidence is insufficient. These capabilities are planned and are not implemented yet.

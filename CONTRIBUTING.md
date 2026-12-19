@@ -1,41 +1,95 @@
-# Contributing
+# Contributing to RootLens AI
 
-## Setup
+Thank you for your interest in contributing! We welcome contributions from developers of all experience levels.
 
-```powershell
-uv sync --group dev
-cd frontend
-npm install
-```
+## Ways to Contribute
 
-Run `uv run pytest -q`, `uv run ruff check .`, and `npm run build`.
+- Report bugs
+- Suggest features
+- Improve documentation
+- Fix existing issues
+- Add features
+- Write tests
 
-## Repository structure
+## Getting Started
 
-- `src/rootlens/`: framework-independent investigation engine and API
-- `frontend/`: React user interface
-- `datasets/synthetic/`: reproducible generated telemetry
-- `benchmarks/`: benchmark outputs
-- `tests/`: unit, integration, and evaluation tests
-- `docs/`: architecture and project documentation
+1. Fork the repository and clone your fork.
+2. Install Python 3.11+, `uv`, Node.js 20+, and npm.
+3. Install dependencies:
 
-## Standards
+   ```powershell
+   uv sync --group dev
+   cd frontend
+   npm ci
+   ```
 
-- Keep core engine independent of FastAPI and frontend code.
-- Use type hints and Pydantic models at API boundaries.
-- Preserve event ID traceability.
-- Add tests for behavior changes.
-- Do not present heuristics as calibrated probabilities.
-- Do not commit secrets or generated credentials.
+4. Start the backend from the repository root:
 
-## Branches and commits
+   ```powershell
+   uv run uvicorn rootlens.api.app:app --host 127.0.0.1 --port 8000
+   ```
 
-Use concise branches such as `feature/trace-ingestion`, `fix/upload-validation`, or `docs/algorithm-guide`. Use imperative commit summaries and keep commits focused.
+5. In another terminal, start the frontend from `frontend`:
 
-## Pull requests
+   ```powershell
+   npm run dev
+   ```
 
-Describe motivation, implementation, tests, and known limitations. Include benchmark changes where algorithms are modified. No remote repository, issue, or PR should be created without authorization.
+6. Open `http://localhost:5173`. External AI is optional; the application works locally without provider credentials.
 
-## AI-generated contributions
+## Finding Issues
 
-Disclose substantial AI assistance in the PR description. Contributors remain responsible for validating correctness, licensing, privacy, and test coverage. Never feed secrets or private telemetry into external models.
+Check the GitHub Issues section for work labeled **good first issue**, **help wanted**, **bug**, or **enhancement**. If an issue is unclear, ask before starting a large change.
+
+## Development Workflow
+
+1. Create a branch for your change.
+2. Make a focused change.
+3. Add or update tests.
+4. Run checks:
+
+   ```powershell
+   uv run pytest -q
+   uv run ruff check .
+   ```
+
+   From `frontend`, also run:
+
+   ```powershell
+   npm test
+   npm run build
+   ```
+
+5. Commit and push your branch.
+6. Open a pull request describing the change and its test results.
+
+## Coding Guidelines
+
+- Follow the existing code style and keep changes focused.
+- Write clear, maintainable code and add comments only when they clarify non-obvious behavior.
+- Keep investigation read-only: do not execute project code or modify user files, databases, or infrastructure.
+- Treat logs and source files as untrusted input; do not send evidence to an external model without explicit user consent.
+- Describe uncertain findings as hypotheses and keep them tied to evidence.
+- Avoid unnecessary dependencies and protect secrets; never commit API keys or customer data.
+- LangChain, LangGraph, multi-agent workflows, and MCP are not current dependencies. Discuss substantial architecture changes before adding them.
+
+## Pull Request Guidelines
+
+- Explain what changed and why.
+- Link the related issue when available.
+- Include tests for behavior changes.
+- Report the exact checks you ran and their results.
+- Mention limitations or follow-up work.
+
+## Reporting Bugs
+
+Include:
+
+- A short problem description
+- Steps to reproduce
+- Expected and actual behavior
+- Relevant error messages or screenshots, with private data removed
+
+## Community Guidelines
+
+Be respectful and constructive. Welcome contributors of all experience levels.

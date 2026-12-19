@@ -1,8 +1,15 @@
 {
   "scenario_id": "database_pool_exhaustion",
-  "known_injected_failure": "Database connection pool exhaustion",
-  "affected_service": null,
+  "expected_root_causes": [
+    {
+      "cause": "Database connection pool exhaustion",
+      "service": "database"
+    }
+  ],
+  "expected_root_cause_services": [
+    "database"
+  ],
   "incident_start": "2026-01-01T00:02:00Z",
-  "expected_propagation_path": [],
-  "synthetic": true
+  "synthetic": true,
+  "wording_split": "development"
 }

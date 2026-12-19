@@ -3,7 +3,7 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "cache_failure-0001",
+      "event_id": "cache_failure-2026-0001",
       "timestamp": "2026-01-01T00:00:00Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "cache_failure-2026-0002",
+      "timestamp": "2026-01-01T00:00:11Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0003",
+      "event_id": "cache_failure-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,8 +30,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0004",
-      "timestamp": "2026-01-01T00:00:30Z",
+      "event_id": "cache_failure-2026-0004",
+      "timestamp": "2026-01-01T00:00:31Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -39,8 +39,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0005",
-      "timestamp": "2026-01-01T00:00:40Z",
+      "event_id": "cache_failure-2026-0005",
+      "timestamp": "2026-01-01T00:00:41Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -48,7 +48,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0006",
+      "event_id": "cache_failure-2026-0006",
       "timestamp": "2026-01-01T00:00:50Z",
       "service_name": "order",
       "severity": "INFO",
@@ -57,7 +57,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0007",
+      "event_id": "cache_failure-2026-0007",
       "timestamp": "2026-01-01T00:01:00Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -66,8 +66,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
+      "event_id": "cache_failure-2026-0008",
+      "timestamp": "2026-01-01T00:01:09Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -75,8 +75,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
+      "event_id": "cache_failure-2026-0009",
+      "timestamp": "2026-01-01T00:01:21Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -84,7 +84,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0010",
+      "event_id": "cache_failure-2026-0010",
       "timestamp": "2026-01-01T00:01:30Z",
       "service_name": "order",
       "severity": "INFO",
@@ -93,7 +93,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0011",
+      "event_id": "cache_failure-2026-0011",
       "timestamp": "2026-01-01T00:01:40Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -102,7 +102,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0012",
+      "event_id": "cache_failure-2026-0012",
       "timestamp": "2026-01-01T00:01:50Z",
       "service_name": "database",
       "severity": "INFO",
@@ -111,170 +111,242 @@
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0013",
+      "event_id": "cache_failure-2026-0013",
+      "timestamp": "2026-01-01T00:00:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0014",
+      "timestamp": "2026-01-01T00:00:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0015",
+      "timestamp": "2026-01-01T00:01:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0016",
+      "timestamp": "2026-01-01T00:01:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0017",
+      "timestamp": "2026-01-01T00:01:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0018",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0019",
+      "timestamp": "2026-01-01T00:03:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0020",
+      "timestamp": "2026-01-01T00:03:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0021",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused; fallback cache unavailable",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "cache_failure-2026-0022",
       "timestamp": "2026-01-01T00:02:10Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0014",
-      "timestamp": "2026-01-01T00:02:15Z",
+      "event_id": "cache_failure-2026-0023",
+      "timestamp": "2026-01-01T00:02:16Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0015",
+      "event_id": "cache_failure-2026-0024",
       "timestamp": "2026-01-01T00:02:20Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0016",
-      "timestamp": "2026-01-01T00:02:25Z",
+      "event_id": "cache_failure-2026-0025",
+      "timestamp": "2026-01-01T00:02:26Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0017",
-      "timestamp": "2026-01-01T00:02:30Z",
+      "event_id": "cache_failure-2026-0026",
+      "timestamp": "2026-01-01T00:02:29Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0018",
-      "timestamp": "2026-01-01T00:02:35Z",
+      "event_id": "cache_failure-2026-0027",
+      "timestamp": "2026-01-01T00:02:34Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0019",
+      "event_id": "cache_failure-2026-0028",
       "timestamp": "2026-01-01T00:02:40Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0020",
+      "event_id": "cache_failure-2026-0029",
       "timestamp": "2026-01-01T00:02:45Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0021",
-      "timestamp": "2026-01-01T00:02:50Z",
+      "event_id": "cache_failure-2026-0030",
+      "timestamp": "2026-01-01T00:02:51Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0022",
-      "timestamp": "2026-01-01T00:02:55Z",
+      "event_id": "cache_failure-2026-0031",
+      "timestamp": "2026-01-01T00:02:54Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0023",
-      "timestamp": "2026-01-01T00:03:00Z",
+      "event_id": "cache_failure-2026-0032",
+      "timestamp": "2026-01-01T00:02:59Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0024",
-      "timestamp": "2026-01-01T00:03:05Z",
+      "event_id": "cache_failure-2026-0033",
+      "timestamp": "2026-01-01T00:03:04Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0025",
-      "timestamp": "2026-01-01T00:03:10Z",
+      "event_id": "cache_failure-2026-0034",
+      "timestamp": "2026-01-01T00:03:09Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0026",
+      "event_id": "cache_failure-2026-0035",
       "timestamp": "2026-01-01T00:03:15Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0027",
-      "timestamp": "2026-01-01T00:03:20Z",
+      "event_id": "cache_failure-2026-0036",
+      "timestamp": "2026-01-01T00:03:19Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0028",
-      "timestamp": "2026-01-01T00:03:25Z",
+      "event_id": "cache_failure-2026-0037",
+      "timestamp": "2026-01-01T00:03:24Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0029",
+      "event_id": "cache_failure-2026-0038",
       "timestamp": "2026-01-01T00:03:30Z",
       "service_name": "cache",
-      "severity": "CRITICAL",
+      "severity": "ERROR",
       "message": "cache connection refused; fallback cache unavailable",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "cache_failure-0030",
-      "timestamp": "2026-01-01T00:03:35Z",
-      "service_name": "cache",
-      "severity": "CRITICAL",
-      "message": "cache connection refused; fallback cache unavailable",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "cache_failure-0031",
-      "timestamp": "2026-01-01T00:03:45Z",
+      "event_id": "cache_failure-2026-0039",
+      "timestamp": "2026-01-01T00:03:41Z",
       "service_name": "order",
       "severity": "ERROR",
       "message": "cache read failure",

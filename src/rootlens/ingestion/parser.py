@@ -71,7 +71,7 @@ def normalize_record(record: dict, index: int, source: str) -> tuple[CanonicalEv
             attributes=record.get("attributes") if isinstance(record.get("attributes"), dict) else {},
             source=source,
         ), None
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError, OSError) as exc:
         return None, ValidationIssue(index=index, code="invalid_record", message=str(exc))
 
 
@@ -94,6 +94,11 @@ def ingest_text(text: str, source: str = "uploaded") -> tuple[list[CanonicalEven
             if issue:
                 issues.append(issue)
         return events, issues
+    except RecursionError:
+        return [], [ValidationIssue(
+            code="nesting_limit",
+            message="JSON nesting exceeds the parser's safe recursion limit.",
+        )]
     except json.JSONDecodeError:
         pass
 
@@ -104,6 +109,12 @@ def ingest_text(text: str, source: str = "uploaded") -> tuple[list[CanonicalEven
             continue
         try:
             records.append((line_number - 1, json.loads(line)))
+        except RecursionError:
+            issues.append(ValidationIssue(
+                index=line_number - 1,
+                code="nesting_limit",
+                message="JSON nesting exceeds the parser's safe recursion limit.",
+            ))
         except json.JSONDecodeError:
             json_line_events = False
             break

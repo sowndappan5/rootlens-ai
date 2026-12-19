@@ -3,8 +3,8 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "database_pool_exhaustion-0001",
-      "timestamp": "2026-01-01T00:00:00Z",
+      "event_id": "database_pool_exhaustion-2026-0001",
+      "timestamp": "2026-01-01T00:00:01Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "database_pool_exhaustion-2026-0002",
+      "timestamp": "2026-01-01T00:00:09Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0003",
+      "event_id": "database_pool_exhaustion-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,7 +30,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0004",
+      "event_id": "database_pool_exhaustion-2026-0004",
       "timestamp": "2026-01-01T00:00:30Z",
       "service_name": "database",
       "severity": "INFO",
@@ -39,8 +39,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0005",
-      "timestamp": "2026-01-01T00:00:40Z",
+      "event_id": "database_pool_exhaustion-2026-0005",
+      "timestamp": "2026-01-01T00:00:39Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "database_pool_exhaustion-2026-0006",
+      "timestamp": "2026-01-01T00:00:49Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,89 +57,134 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0007",
+      "event_id": "database_pool_exhaustion-2026-0007",
+      "timestamp": "2026-01-01T00:00:59Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0008",
+      "timestamp": "2026-01-01T00:01:09Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0009",
+      "timestamp": "2026-01-01T00:01:19Z",
+      "service_name": "api-gateway",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0010",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "order",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0011",
+      "timestamp": "2026-01-01T00:01:39Z",
+      "service_name": "payment",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0012",
+      "timestamp": "2026-01-01T00:01:51Z",
+      "service_name": "database",
+      "severity": "INFO",
+      "message": "request completed normally",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0013",
+      "timestamp": "2026-01-01T00:00:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0014",
+      "timestamp": "2026-01-01T00:00:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0015",
       "timestamp": "2026-01-01T00:01:00Z",
-      "service_name": "payment",
-      "severity": "INFO",
-      "message": "request completed normally",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "database_pool_exhaustion-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
-      "service_name": "database",
-      "severity": "INFO",
-      "message": "request completed normally",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "database_pool_exhaustion-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
       "service_name": "api-gateway",
-      "severity": "INFO",
-      "message": "request completed normally",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0010",
-      "timestamp": "2026-01-01T00:01:30Z",
-      "service_name": "order",
-      "severity": "INFO",
-      "message": "request completed normally",
+      "event_id": "database_pool_exhaustion-2026-0016",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0011",
-      "timestamp": "2026-01-01T00:01:40Z",
-      "service_name": "payment",
-      "severity": "INFO",
-      "message": "request completed normally",
+      "event_id": "database_pool_exhaustion-2026-0017",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0012",
-      "timestamp": "2026-01-01T00:01:50Z",
-      "service_name": "database",
-      "severity": "INFO",
-      "message": "request completed normally",
+      "event_id": "database_pool_exhaustion-2026-0018",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0013",
-      "timestamp": "2026-01-01T00:02:00Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted; waiting for connection",
+      "event_id": "database_pool_exhaustion-2026-0019",
+      "timestamp": "2026-01-01T00:03:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0014",
-      "timestamp": "2026-01-01T00:02:05Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted; waiting for connection",
+      "event_id": "database_pool_exhaustion-2026-0020",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
       "trace_id": null,
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0015",
-      "timestamp": "2026-01-01T00:02:10Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted; waiting for connection",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "database_pool_exhaustion-0016",
-      "timestamp": "2026-01-01T00:02:15Z",
+      "event_id": "database_pool_exhaustion-2026-0021",
+      "timestamp": "2026-01-01T00:02:04Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -147,7 +192,25 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0017",
+      "event_id": "database_pool_exhaustion-2026-0022",
+      "timestamp": "2026-01-01T00:02:09Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted; waiting for connection",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0023",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted; waiting for connection",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0024",
       "timestamp": "2026-01-01T00:02:20Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -156,8 +219,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0018",
-      "timestamp": "2026-01-01T00:02:25Z",
+      "event_id": "database_pool_exhaustion-2026-0025",
+      "timestamp": "2026-01-01T00:02:24Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -165,8 +228,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0019",
-      "timestamp": "2026-01-01T00:02:30Z",
+      "event_id": "database_pool_exhaustion-2026-0026",
+      "timestamp": "2026-01-01T00:02:29Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -174,8 +237,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0020",
-      "timestamp": "2026-01-01T00:02:35Z",
+      "event_id": "database_pool_exhaustion-2026-0027",
+      "timestamp": "2026-01-01T00:02:36Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -183,8 +246,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0021",
-      "timestamp": "2026-01-01T00:02:40Z",
+      "event_id": "database_pool_exhaustion-2026-0028",
+      "timestamp": "2026-01-01T00:02:39Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -192,8 +255,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0022",
-      "timestamp": "2026-01-01T00:02:45Z",
+      "event_id": "database_pool_exhaustion-2026-0029",
+      "timestamp": "2026-01-01T00:02:46Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -201,8 +264,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0023",
-      "timestamp": "2026-01-01T00:02:50Z",
+      "event_id": "database_pool_exhaustion-2026-0030",
+      "timestamp": "2026-01-01T00:02:49Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -210,7 +273,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0024",
+      "event_id": "database_pool_exhaustion-2026-0031",
       "timestamp": "2026-01-01T00:02:55Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -219,8 +282,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0025",
-      "timestamp": "2026-01-01T00:03:00Z",
+      "event_id": "database_pool_exhaustion-2026-0032",
+      "timestamp": "2026-01-01T00:02:59Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -228,7 +291,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0026",
+      "event_id": "database_pool_exhaustion-2026-0033",
       "timestamp": "2026-01-01T00:03:05Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -237,7 +300,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0027",
+      "event_id": "database_pool_exhaustion-2026-0034",
       "timestamp": "2026-01-01T00:03:10Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -246,8 +309,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0028",
-      "timestamp": "2026-01-01T00:03:15Z",
+      "event_id": "database_pool_exhaustion-2026-0035",
+      "timestamp": "2026-01-01T00:03:14Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -255,7 +318,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0029",
+      "event_id": "database_pool_exhaustion-2026-0036",
       "timestamp": "2026-01-01T00:03:20Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -264,8 +327,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0030",
-      "timestamp": "2026-01-01T00:03:25Z",
+      "event_id": "database_pool_exhaustion-2026-0037",
+      "timestamp": "2026-01-01T00:03:24Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted; waiting for connection",
@@ -273,7 +336,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "database_pool_exhaustion-0031",
+      "event_id": "database_pool_exhaustion-2026-0038",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted; waiting for connection",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "database_pool_exhaustion-2026-0039",
       "timestamp": "2026-01-01T00:03:35Z",
       "service_name": "order",
       "severity": "WARNING",

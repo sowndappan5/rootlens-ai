@@ -40,7 +40,12 @@ class InvestigationEngine:
         affected_services = sorted({event.service_name for event in events if event.severity in {"ERROR", "CRITICAL", "WARNING"}})
         candidates = self.ranker.rank(anomalies, groups, temporal, self.graph, affected_services)
 
-        status = "localized" if candidates and candidates[0].score >= 0.35 else "inconclusive"
+        recognized_cause = (
+            candidates
+            and candidates[0].score >= 0.35
+            and not candidates[0].root_cause.startswith("Unclassified abnormal pattern")
+        )
+        status = "localized" if recognized_cause else "inconclusive"
         relevant_event_count = sum(len(candidate.evidence[0].event_ids) for candidate in candidates)
         timeline = [
             {

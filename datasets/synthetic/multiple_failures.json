@@ -3,8 +3,8 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "multiple_failures-0001",
-      "timestamp": "2026-01-01T00:00:00Z",
+      "event_id": "multiple_failures-2026-0001",
+      "timestamp": "2026-01-01T00:00:01Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -12,8 +12,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0002",
-      "timestamp": "2026-01-01T00:00:10Z",
+      "event_id": "multiple_failures-2026-0002",
+      "timestamp": "2026-01-01T00:00:09Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -21,7 +21,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0003",
+      "event_id": "multiple_failures-2026-0003",
       "timestamp": "2026-01-01T00:00:20Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -30,8 +30,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0004",
-      "timestamp": "2026-01-01T00:00:30Z",
+      "event_id": "multiple_failures-2026-0004",
+      "timestamp": "2026-01-01T00:00:29Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -39,7 +39,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0005",
+      "event_id": "multiple_failures-2026-0005",
       "timestamp": "2026-01-01T00:00:40Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "multiple_failures-2026-0006",
+      "timestamp": "2026-01-01T00:00:49Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,7 +57,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0007",
+      "event_id": "multiple_failures-2026-0007",
       "timestamp": "2026-01-01T00:01:00Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -66,8 +66,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0008",
-      "timestamp": "2026-01-01T00:01:10Z",
+      "event_id": "multiple_failures-2026-0008",
+      "timestamp": "2026-01-01T00:01:11Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -75,8 +75,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0009",
-      "timestamp": "2026-01-01T00:01:20Z",
+      "event_id": "multiple_failures-2026-0009",
+      "timestamp": "2026-01-01T00:01:19Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -84,8 +84,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0010",
-      "timestamp": "2026-01-01T00:01:30Z",
+      "event_id": "multiple_failures-2026-0010",
+      "timestamp": "2026-01-01T00:01:29Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -93,7 +93,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0011",
+      "event_id": "multiple_failures-2026-0011",
       "timestamp": "2026-01-01T00:01:40Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -102,7 +102,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0012",
+      "event_id": "multiple_failures-2026-0012",
       "timestamp": "2026-01-01T00:01:50Z",
       "service_name": "database",
       "severity": "INFO",
@@ -111,8 +111,80 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0013",
-      "timestamp": "2026-01-01T00:02:05Z",
+      "event_id": "multiple_failures-2026-0013",
+      "timestamp": "2026-01-01T00:00:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0014",
+      "timestamp": "2026-01-01T00:00:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0015",
+      "timestamp": "2026-01-01T00:01:00Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0016",
+      "timestamp": "2026-01-01T00:01:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0017",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0018",
+      "timestamp": "2026-01-01T00:02:30Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0019",
+      "timestamp": "2026-01-01T00:03:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0020",
+      "timestamp": "2026-01-01T00:03:31Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0021",
+      "timestamp": "2026-01-01T00:02:06Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -120,8 +192,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0014",
-      "timestamp": "2026-01-01T00:02:06Z",
+      "event_id": "multiple_failures-2026-0022",
+      "timestamp": "2026-01-01T00:02:05Z",
       "service_name": "payment",
       "severity": "ERROR",
       "message": "payment request timeout",
@@ -129,8 +201,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0015",
-      "timestamp": "2026-01-01T00:02:13Z",
+      "event_id": "multiple_failures-2026-0023",
+      "timestamp": "2026-01-01T00:02:12Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -138,7 +210,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0016",
+      "event_id": "multiple_failures-2026-0024",
       "timestamp": "2026-01-01T00:02:14Z",
       "service_name": "payment",
       "severity": "ERROR",
@@ -147,8 +219,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0017",
-      "timestamp": "2026-01-01T00:02:21Z",
+      "event_id": "multiple_failures-2026-0025",
+      "timestamp": "2026-01-01T00:02:22Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -156,7 +228,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0018",
+      "event_id": "multiple_failures-2026-0026",
       "timestamp": "2026-01-01T00:02:22Z",
       "service_name": "payment",
       "severity": "ERROR",
@@ -165,7 +237,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0019",
+      "event_id": "multiple_failures-2026-0027",
       "timestamp": "2026-01-01T00:02:29Z",
       "service_name": "cache",
       "severity": "ERROR",
@@ -174,8 +246,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0020",
-      "timestamp": "2026-01-01T00:02:30Z",
+      "event_id": "multiple_failures-2026-0028",
+      "timestamp": "2026-01-01T00:02:29Z",
       "service_name": "payment",
       "severity": "ERROR",
       "message": "payment request timeout",
@@ -183,7 +255,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0021",
+      "event_id": "multiple_failures-2026-0029",
       "timestamp": "2026-01-01T00:02:37Z",
       "service_name": "cache",
       "severity": "ERROR",
@@ -192,8 +264,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0022",
-      "timestamp": "2026-01-01T00:02:38Z",
+      "event_id": "multiple_failures-2026-0030",
+      "timestamp": "2026-01-01T00:02:37Z",
       "service_name": "payment",
       "severity": "ERROR",
       "message": "payment request timeout",
@@ -201,26 +273,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0023",
-      "timestamp": "2026-01-01T00:02:45Z",
-      "service_name": "cache",
-      "severity": "ERROR",
-      "message": "cache connection refused",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "multiple_failures-0024",
+      "event_id": "multiple_failures-2026-0031",
       "timestamp": "2026-01-01T00:02:46Z",
-      "service_name": "payment",
-      "severity": "ERROR",
-      "message": "payment request timeout",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "multiple_failures-0025",
-      "timestamp": "2026-01-01T00:02:53Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -228,8 +282,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0026",
-      "timestamp": "2026-01-01T00:02:54Z",
+      "event_id": "multiple_failures-2026-0032",
+      "timestamp": "2026-01-01T00:02:47Z",
       "service_name": "payment",
       "severity": "ERROR",
       "message": "payment request timeout",
@@ -237,7 +291,25 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0027",
+      "event_id": "multiple_failures-2026-0033",
+      "timestamp": "2026-01-01T00:02:52Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0034",
+      "timestamp": "2026-01-01T00:02:55Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0035",
       "timestamp": "2026-01-01T00:03:01Z",
       "service_name": "cache",
       "severity": "ERROR",
@@ -246,7 +318,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0028",
+      "event_id": "multiple_failures-2026-0036",
       "timestamp": "2026-01-01T00:03:02Z",
       "service_name": "payment",
       "severity": "ERROR",
@@ -255,8 +327,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0029",
-      "timestamp": "2026-01-01T00:03:09Z",
+      "event_id": "multiple_failures-2026-0037",
+      "timestamp": "2026-01-01T00:03:10Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -264,7 +336,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0030",
+      "event_id": "multiple_failures-2026-0038",
       "timestamp": "2026-01-01T00:03:10Z",
       "service_name": "payment",
       "severity": "ERROR",
@@ -273,8 +345,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0031",
-      "timestamp": "2026-01-01T00:03:17Z",
+      "event_id": "multiple_failures-2026-0039",
+      "timestamp": "2026-01-01T00:03:18Z",
       "service_name": "cache",
       "severity": "ERROR",
       "message": "cache connection refused",
@@ -282,11 +354,101 @@
       "source": "synthetic"
     },
     {
-      "event_id": "multiple_failures-0032",
-      "timestamp": "2026-01-01T00:03:18Z",
+      "event_id": "multiple_failures-2026-0040",
+      "timestamp": "2026-01-01T00:03:19Z",
       "service_name": "payment",
       "severity": "ERROR",
       "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0041",
+      "timestamp": "2026-01-01T00:03:24Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0042",
+      "timestamp": "2026-01-01T00:03:27Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0043",
+      "timestamp": "2026-01-01T00:03:33Z",
+      "service_name": "cache",
+      "severity": "ERROR",
+      "message": "cache connection refused",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0044",
+      "timestamp": "2026-01-01T00:03:33Z",
+      "service_name": "payment",
+      "severity": "ERROR",
+      "message": "payment request timeout",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0045",
+      "timestamp": "2026-01-01T00:02:09Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0046",
+      "timestamp": "2026-01-01T00:02:25Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0047",
+      "timestamp": "2026-01-01T00:02:40Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0048",
+      "timestamp": "2026-01-01T00:02:54Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0049",
+      "timestamp": "2026-01-01T00:03:10Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "multiple_failures-2026-0050",
+      "timestamp": "2026-01-01T00:03:25Z",
+      "service_name": "order",
+      "severity": "ERROR",
+      "message": "upstream operation failed",
       "trace_id": null,
       "source": "synthetic"
     }

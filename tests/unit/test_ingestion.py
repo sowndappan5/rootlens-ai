@@ -23,3 +23,13 @@ def test_empty_input_is_reported():
     events, issues = ingest_text("  ")
     assert events == []
     assert issues[0].code == "empty_input"
+
+
+def test_extreme_timestamp_and_excessive_json_nesting_are_reported():
+    nested = '{"outer":' + "[" * 20000 + "0" + "]" * 20000 + "}"
+    _, nesting_issues = ingest_text(nested)
+    _, timestamp_issues = ingest_text(
+        '[{"timestamp":1e100,"service_name":"worker","message":"event"}]'
+    )
+    assert nesting_issues[0].code == "nesting_limit"
+    assert timestamp_issues[0].code == "invalid_record"

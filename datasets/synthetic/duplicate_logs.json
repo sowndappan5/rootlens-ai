@@ -3,8 +3,8 @@
   "synthetic": true,
   "records": [
     {
-      "event_id": "duplicate_logs-0001",
-      "timestamp": "2026-01-01T00:00:00Z",
+      "event_id": "duplicate_logs-2026-0001",
+      "timestamp": "2025-12-31T23:59:59Z",
       "service_name": "api-gateway",
       "severity": "INFO",
       "message": "request completed normally",
@@ -12,7 +12,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0002",
+      "event_id": "duplicate_logs-2026-0002",
       "timestamp": "2026-01-01T00:00:10Z",
       "service_name": "order",
       "severity": "INFO",
@@ -21,8 +21,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0003",
-      "timestamp": "2026-01-01T00:00:20Z",
+      "event_id": "duplicate_logs-2026-0003",
+      "timestamp": "2026-01-01T00:00:21Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -30,8 +30,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0004",
-      "timestamp": "2026-01-01T00:00:30Z",
+      "event_id": "duplicate_logs-2026-0004",
+      "timestamp": "2026-01-01T00:00:31Z",
       "service_name": "database",
       "severity": "INFO",
       "message": "request completed normally",
@@ -39,7 +39,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0005",
+      "event_id": "duplicate_logs-2026-0005",
       "timestamp": "2026-01-01T00:00:40Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -48,8 +48,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0006",
-      "timestamp": "2026-01-01T00:00:50Z",
+      "event_id": "duplicate_logs-2026-0006",
+      "timestamp": "2026-01-01T00:00:51Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -57,7 +57,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0007",
+      "event_id": "duplicate_logs-2026-0007",
       "timestamp": "2026-01-01T00:01:00Z",
       "service_name": "payment",
       "severity": "INFO",
@@ -66,7 +66,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0008",
+      "event_id": "duplicate_logs-2026-0008",
       "timestamp": "2026-01-01T00:01:10Z",
       "service_name": "database",
       "severity": "INFO",
@@ -75,7 +75,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0009",
+      "event_id": "duplicate_logs-2026-0009",
       "timestamp": "2026-01-01T00:01:20Z",
       "service_name": "api-gateway",
       "severity": "INFO",
@@ -84,8 +84,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0010",
-      "timestamp": "2026-01-01T00:01:30Z",
+      "event_id": "duplicate_logs-2026-0010",
+      "timestamp": "2026-01-01T00:01:31Z",
       "service_name": "order",
       "severity": "INFO",
       "message": "request completed normally",
@@ -93,8 +93,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0011",
-      "timestamp": "2026-01-01T00:01:40Z",
+      "event_id": "duplicate_logs-2026-0011",
+      "timestamp": "2026-01-01T00:01:39Z",
       "service_name": "payment",
       "severity": "INFO",
       "message": "request completed normally",
@@ -102,7 +102,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0012",
+      "event_id": "duplicate_logs-2026-0012",
       "timestamp": "2026-01-01T00:01:50Z",
       "service_name": "database",
       "severity": "INFO",
@@ -111,7 +111,79 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0013",
+      "event_id": "duplicate_logs-2026-0013",
+      "timestamp": "2025-12-31T23:59:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0014",
+      "timestamp": "2026-01-01T00:00:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0015",
+      "timestamp": "2026-01-01T00:00:59Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0016",
+      "timestamp": "2026-01-01T00:01:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0017",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0018",
+      "timestamp": "2026-01-01T00:02:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0019",
+      "timestamp": "2026-01-01T00:03:01Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0020",
+      "timestamp": "2026-01-01T00:03:29Z",
+      "service_name": "api-gateway",
+      "severity": "WARNING",
+      "message": "legacy retry queue delayed one request",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0021",
       "timestamp": "2026-01-01T00:02:00Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -120,16 +192,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0014",
-      "timestamp": "2026-01-01T00:02:01Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0015",
+      "event_id": "duplicate_logs-2026-0022",
       "timestamp": "2026-01-01T00:02:02Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -138,7 +201,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0016",
+      "event_id": "duplicate_logs-2026-0023",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0024",
       "timestamp": "2026-01-01T00:02:03Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -147,16 +219,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0017",
-      "timestamp": "2026-01-01T00:02:04Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0018",
+      "event_id": "duplicate_logs-2026-0025",
       "timestamp": "2026-01-01T00:02:05Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -165,7 +228,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0019",
+      "event_id": "duplicate_logs-2026-0026",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0027",
       "timestamp": "2026-01-01T00:02:06Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -174,7 +246,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0020",
+      "event_id": "duplicate_logs-2026-0028",
       "timestamp": "2026-01-01T00:02:07Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -183,16 +255,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0021",
-      "timestamp": "2026-01-01T00:02:08Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0022",
+      "event_id": "duplicate_logs-2026-0029",
       "timestamp": "2026-01-01T00:02:09Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -201,7 +264,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0023",
+      "event_id": "duplicate_logs-2026-0030",
+      "timestamp": "2026-01-01T00:02:09Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0031",
       "timestamp": "2026-01-01T00:02:10Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -210,8 +282,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0024",
-      "timestamp": "2026-01-01T00:02:11Z",
+      "event_id": "duplicate_logs-2026-0032",
+      "timestamp": "2026-01-01T00:02:10Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",
@@ -219,16 +291,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0025",
-      "timestamp": "2026-01-01T00:02:12Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0026",
+      "event_id": "duplicate_logs-2026-0033",
       "timestamp": "2026-01-01T00:02:13Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -237,8 +300,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0027",
-      "timestamp": "2026-01-01T00:02:14Z",
+      "event_id": "duplicate_logs-2026-0034",
+      "timestamp": "2026-01-01T00:02:13Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",
@@ -246,8 +309,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0028",
-      "timestamp": "2026-01-01T00:02:15Z",
+      "event_id": "duplicate_logs-2026-0035",
+      "timestamp": "2026-01-01T00:02:13Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",
@@ -255,7 +318,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0029",
+      "event_id": "duplicate_logs-2026-0036",
       "timestamp": "2026-01-01T00:02:16Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -264,7 +327,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0030",
+      "event_id": "duplicate_logs-2026-0037",
       "timestamp": "2026-01-01T00:02:17Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -273,8 +336,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0031",
-      "timestamp": "2026-01-01T00:02:18Z",
+      "event_id": "duplicate_logs-2026-0038",
+      "timestamp": "2026-01-01T00:02:16Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",
@@ -282,7 +345,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0032",
+      "event_id": "duplicate_logs-2026-0039",
       "timestamp": "2026-01-01T00:02:19Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -291,7 +354,385 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0033",
+      "event_id": "duplicate_logs-2026-0040",
+      "timestamp": "2026-01-01T00:02:20Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0041",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0042",
+      "timestamp": "2026-01-01T00:02:02Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0043",
+      "timestamp": "2026-01-01T00:02:03Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0044",
+      "timestamp": "2026-01-01T00:02:02Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0045",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0046",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0047",
+      "timestamp": "2026-01-01T00:02:06Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0048",
+      "timestamp": "2026-01-01T00:02:06Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0049",
+      "timestamp": "2026-01-01T00:02:08Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0050",
+      "timestamp": "2026-01-01T00:02:10Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0051",
+      "timestamp": "2026-01-01T00:02:11Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0052",
+      "timestamp": "2026-01-01T00:02:11Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0053",
+      "timestamp": "2026-01-01T00:02:13Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0054",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0055",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0056",
+      "timestamp": "2026-01-01T00:02:15Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0057",
+      "timestamp": "2026-01-01T00:02:15Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0058",
+      "timestamp": "2026-01-01T00:02:16Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0059",
+      "timestamp": "2026-01-01T00:02:19Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0060",
+      "timestamp": "2026-01-01T00:02:20Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0061",
+      "timestamp": "2026-01-01T00:02:01Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0062",
+      "timestamp": "2026-01-01T00:02:02Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0063",
+      "timestamp": "2026-01-01T00:02:02Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0064",
+      "timestamp": "2026-01-01T00:02:04Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0065",
+      "timestamp": "2026-01-01T00:02:03Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0066",
+      "timestamp": "2026-01-01T00:02:04Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0067",
+      "timestamp": "2026-01-01T00:02:05Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0068",
+      "timestamp": "2026-01-01T00:02:06Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0069",
+      "timestamp": "2026-01-01T00:02:07Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0070",
+      "timestamp": "2026-01-01T00:02:09Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0071",
+      "timestamp": "2026-01-01T00:02:10Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0072",
+      "timestamp": "2026-01-01T00:02:11Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0073",
+      "timestamp": "2026-01-01T00:02:12Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0074",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0075",
+      "timestamp": "2026-01-01T00:02:14Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0076",
+      "timestamp": "2026-01-01T00:02:16Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0077",
+      "timestamp": "2026-01-01T00:02:16Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0078",
+      "timestamp": "2026-01-01T00:02:18Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0079",
+      "timestamp": "2026-01-01T00:02:17Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0080",
+      "timestamp": "2026-01-01T00:02:19Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0081",
+      "timestamp": "2026-01-01T00:01:59Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0082",
       "timestamp": "2026-01-01T00:02:00Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -300,25 +741,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0034",
-      "timestamp": "2026-01-01T00:02:01Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0035",
-      "timestamp": "2026-01-01T00:02:02Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0036",
+      "event_id": "duplicate_logs-2026-0083",
       "timestamp": "2026-01-01T00:02:03Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -327,178 +750,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0037",
-      "timestamp": "2026-01-01T00:02:04Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0038",
-      "timestamp": "2026-01-01T00:02:05Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0039",
-      "timestamp": "2026-01-01T00:02:06Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0040",
-      "timestamp": "2026-01-01T00:02:07Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0041",
-      "timestamp": "2026-01-01T00:02:08Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0042",
-      "timestamp": "2026-01-01T00:02:09Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0043",
-      "timestamp": "2026-01-01T00:02:10Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0044",
-      "timestamp": "2026-01-01T00:02:11Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0045",
-      "timestamp": "2026-01-01T00:02:12Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0046",
-      "timestamp": "2026-01-01T00:02:13Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0047",
-      "timestamp": "2026-01-01T00:02:14Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0048",
-      "timestamp": "2026-01-01T00:02:15Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0049",
-      "timestamp": "2026-01-01T00:02:16Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0050",
-      "timestamp": "2026-01-01T00:02:17Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0051",
-      "timestamp": "2026-01-01T00:02:18Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0052",
-      "timestamp": "2026-01-01T00:02:19Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0053",
-      "timestamp": "2026-01-01T00:02:00Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0054",
-      "timestamp": "2026-01-01T00:02:01Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0055",
-      "timestamp": "2026-01-01T00:02:02Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0056",
+      "event_id": "duplicate_logs-2026-0084",
       "timestamp": "2026-01-01T00:02:03Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -507,7 +759,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0057",
+      "event_id": "duplicate_logs-2026-0085",
       "timestamp": "2026-01-01T00:02:04Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -516,7 +768,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0058",
+      "event_id": "duplicate_logs-2026-0086",
       "timestamp": "2026-01-01T00:02:05Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -525,178 +777,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0059",
-      "timestamp": "2026-01-01T00:02:06Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0060",
-      "timestamp": "2026-01-01T00:02:07Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0061",
-      "timestamp": "2026-01-01T00:02:08Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0062",
-      "timestamp": "2026-01-01T00:02:09Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0063",
-      "timestamp": "2026-01-01T00:02:10Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0064",
-      "timestamp": "2026-01-01T00:02:11Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0065",
-      "timestamp": "2026-01-01T00:02:12Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0066",
-      "timestamp": "2026-01-01T00:02:13Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0067",
-      "timestamp": "2026-01-01T00:02:14Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0068",
-      "timestamp": "2026-01-01T00:02:15Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0069",
-      "timestamp": "2026-01-01T00:02:16Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0070",
-      "timestamp": "2026-01-01T00:02:17Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0071",
-      "timestamp": "2026-01-01T00:02:18Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0072",
-      "timestamp": "2026-01-01T00:02:19Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0073",
-      "timestamp": "2026-01-01T00:02:00Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0074",
-      "timestamp": "2026-01-01T00:02:01Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0075",
-      "timestamp": "2026-01-01T00:02:02Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0076",
-      "timestamp": "2026-01-01T00:02:03Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0077",
-      "timestamp": "2026-01-01T00:02:04Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0078",
+      "event_id": "duplicate_logs-2026-0087",
       "timestamp": "2026-01-01T00:02:05Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -705,7 +786,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0079",
+      "event_id": "duplicate_logs-2026-0088",
       "timestamp": "2026-01-01T00:02:06Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -714,7 +795,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0080",
+      "event_id": "duplicate_logs-2026-0089",
       "timestamp": "2026-01-01T00:02:07Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -723,16 +804,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0081",
-      "timestamp": "2026-01-01T00:02:08Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0082",
+      "event_id": "duplicate_logs-2026-0090",
       "timestamp": "2026-01-01T00:02:09Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -741,7 +813,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0083",
+      "event_id": "duplicate_logs-2026-0091",
+      "timestamp": "2026-01-01T00:02:09Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0092",
       "timestamp": "2026-01-01T00:02:10Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -750,7 +831,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0084",
+      "event_id": "duplicate_logs-2026-0093",
       "timestamp": "2026-01-01T00:02:11Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -759,7 +840,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0085",
+      "event_id": "duplicate_logs-2026-0094",
       "timestamp": "2026-01-01T00:02:12Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -768,25 +849,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0086",
-      "timestamp": "2026-01-01T00:02:13Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0087",
-      "timestamp": "2026-01-01T00:02:14Z",
-      "service_name": "database",
-      "severity": "ERROR",
-      "message": "database connection pool exhausted",
-      "trace_id": null,
-      "source": "synthetic"
-    },
-    {
-      "event_id": "duplicate_logs-0088",
+      "event_id": "duplicate_logs-2026-0095",
       "timestamp": "2026-01-01T00:02:15Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -795,8 +858,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0089",
-      "timestamp": "2026-01-01T00:02:16Z",
+      "event_id": "duplicate_logs-2026-0096",
+      "timestamp": "2026-01-01T00:02:15Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",
@@ -804,7 +867,7 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0090",
+      "event_id": "duplicate_logs-2026-0097",
       "timestamp": "2026-01-01T00:02:17Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -813,7 +876,16 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0091",
+      "event_id": "duplicate_logs-2026-0098",
+      "timestamp": "2026-01-01T00:02:16Z",
+      "service_name": "database",
+      "severity": "ERROR",
+      "message": "database connection pool exhausted",
+      "trace_id": null,
+      "source": "synthetic"
+    },
+    {
+      "event_id": "duplicate_logs-2026-0099",
       "timestamp": "2026-01-01T00:02:18Z",
       "service_name": "database",
       "severity": "ERROR",
@@ -822,8 +894,8 @@
       "source": "synthetic"
     },
     {
-      "event_id": "duplicate_logs-0092",
-      "timestamp": "2026-01-01T00:02:19Z",
+      "event_id": "duplicate_logs-2026-0100",
+      "timestamp": "2026-01-01T00:02:18Z",
       "service_name": "database",
       "severity": "ERROR",
       "message": "database connection pool exhausted",

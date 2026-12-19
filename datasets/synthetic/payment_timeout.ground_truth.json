@@ -1,8 +1,15 @@
 {
   "scenario_id": "payment_timeout",
-  "known_injected_failure": "Payment service timeout",
-  "affected_service": null,
+  "expected_root_causes": [
+    {
+      "cause": "Payment service timeout",
+      "service": "payment"
+    }
+  ],
+  "expected_root_cause_services": [
+    "payment"
+  ],
   "incident_start": "2026-01-01T00:02:00Z",
-  "expected_propagation_path": [],
-  "synthetic": true
+  "synthetic": true,
+  "wording_split": "development"
 }

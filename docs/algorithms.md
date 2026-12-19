@@ -1,29 +1,31 @@
-# Algorithms
+ Implemented algorithms
 
-## Template extraction
+These are deterministic heuristics in v0.1.1, not calibrated ML outputs.
 
-UUID, IP/port, hexadecimal, and numeric values are replaced with stable placeholders. Complexity is approximately O(n*m) for a document with n events and m regular expressions.
+## Template masking and aggregation
 
-Assumptions: variable identifiers can be masked locally. Failure modes include over-grouping dynamic text and losing useful variables.
+UUID, IP, hexadecimal, and numeric values are masked. Events are grouped by service/template while original IDs remain attached. This is lightweight but can over-group meaningful values; an optional parser adapter is a contributor task.
 
-## Duplicate aggregation
+## Fixed-bin median/MAD burst detector
 
-Events are keyed by service and template, preserving original event IDs. Complexity is O(n) after parsing.
+Warning/error groups are counted in equal 30-second bins across the observed event span. Bin width expands only when needed to cap the total at 10,000 bins, avoiding allocations proportional to arbitrary timestamp spans. A sparse per-template histogram includes implicit empty bins. With at least four bins and three group observations, the largest bin is compared with the median and median absolute deviation (MAD) of the remaining bins. A peak must exceed `median + max(2, threshold * 1.4826 * MAD)` and contain at least three events. The default threshold multiplier is 1.5.
 
-## Frequency anomaly detection
-
-The incident window is split at its midpoint. A group is anomalous when it has at least two post-midpoint errors and the post/pre ratio is at least 1.5. Strength is capped at 1.0.
-
-Failure modes include short windows, high baseline variability, and gradual failures.
+The detector abstains on short or sparse telemetry. Sparse histograms bound memory to event/bin observations rather than allocating a dense group-by-time matrix. It handles steady background counts better than a midpoint split, but bin-boundary effects, adaptive coarse bins on wide spans, nonstationarity, irregular collection, and absent healthy baselines remain limitations. The normalized strength is a ranking feature, not probability.
 
 ## Temporal precedence
 
-The earliest group in a 300-second configurable window receives 1.0 precedence. Later groups decay to zero. This is ordering information, not causation.
+Abnormal groups nearer the earliest observed abnormal group receive greater precedence within the configured window. This does not establish cause and can be affected by clock skew or detection delays.
 
 ## Dependency proximity
 
-A candidate is 1.0 if it is affected or reached within two graph hops of an affected service; otherwise it is 0.0. Cycles are handled by NetworkX shortest paths, and disconnected nodes produce no proximity evidence.
+An edge `service -> dependency` means a caller depends on the target. For a candidate dependency, the graph score aggregates short paths from other affected callers to the candidate, excluding the candidate itself. Disconnected and reverse-only relationships add no support. This describes topology consistency, not causality.
 
-## Root cause ranking
+## Cause labels
 
-The weighted formula is transparent and configurable. It is suitable for explainability and contributor extension but is not statistically calibrated.
+Small phrase rules recognize only specific known diagnostics. Generic mentions of databases, timeouts, connectivity, or cache do not imply a known failure class. Unmatched patterns remain explicitly unclassified and cause an inconclusive report.
+
+## Candidate score
+
+`0.35 * anomaly_strength + 0.25 * temporal_precedence + 0.20 * dependency_proximity + 0.10 * severity + 0.10 * frequency`
+
+Weights are heuristic and configurable. The score is not a probability, causal confidence, or evidence that the ranking outperforms simple baselines.
