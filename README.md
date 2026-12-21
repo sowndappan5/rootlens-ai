@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  An AI-powered debugging assistant that connects logs, source code,
-  and stack traces to help developers investigate software failures
-  with traceable evidence.
+  An AI-powered investigation system that connects evidence across logs,
+  source code, databases, and networks to help developers find likely causes
+  of software failures.
 </p>
 
 <p align="center">
@@ -26,26 +26,31 @@
 
 ## Overview
 
-Debugging complex software failures often requires developers to manually inspect logs, trace errors, and connect information across multiple files. Existing AI assistants may suggest solutions without sufficient evidence, making their conclusions difficult to trust.
+When a failure appears during development, testing, or in production, its cause may span application code, logs, database activity, network behavior, and other parts of the system. Developers often have to inspect these sources separately and piece together what happened. AI assistants can speed up that work, but their conclusions are not guaranteed and may be difficult to verify without supporting evidence.
 
-RootLens AI is an open-source, AI-assisted debugging and root cause investigation platform that combines local evidence analysis with optional Large Language Model (LLM) assistance.
+RootLens AI is an open-source debugging project with a vision for a multi-agent root cause investigation system. It aims to trace failures across relevant system evidence—including logs, source code, database activity and results, network logs, and stack traces—and explain likely causes with links to the evidence behind the analysis.
 
-It extracts relevant evidence from approved project files, presents structured investigation reports, and optionally generates hypotheses linked to supporting evidence.
+The investigation should follow the evidence wherever it leads, checking additional sources when needed. RootLens AI is intended to present evidence-backed findings and uncertainty, rather than treating an AI-generated hypothesis as a guaranteed root cause.
 
-Unlike generic AI debugging assistants, RootLens AI prioritizes evidence traceability, developer control, privacy, and transparent uncertainty.
+RootLens AI prioritizes evidence traceability, developer control, privacy, and transparent uncertainty. Analysis is designed to be read-only: it should inspect approved evidence without executing project code or modifying project files.
 
-> RootLens AI is an early-stage prototype. It assists developers in investigating failures rather than guaranteeing verified root causes.
+> RootLens AI is an early-stage prototype. The broader vision includes investigating evidence across code, databases, networks, and other system components; current prototype capabilities may be more limited. Its findings are investigative leads, not guaranteed or independently verified root causes.
 
-## Features
+## Project Goals
 
-- **Evidence Extraction:** Analyze application logs, source code, and stack traces.
-- **AI-Assisted Investigation:** Generate evidence-linked failure hypotheses using an optional LLM.
-- **Evidence Traceability:** Reference supporting evidence and validate AI-generated references.
-- **Local-First Analysis:** Process approved project files through a locally running backend.
-- **Developer Control:** Review and approve files before analysis.
-- **Privacy Safeguards:** Default path exclusions, best-effort redaction, and consent-based external AI processing.
-- **Read-Only Investigation:** No execution of project code or modification of project files.
-- **Evaluation:** Reproducible benchmarks using synthetic software failure scenarios.
+- **Cross-System Investigation:** Connect relevant evidence from logs, source code, stack traces, database activity and results, network logs, and other available sources.
+- **Failure Analysis Across Environments:** Help investigate failures encountered in development, testing, and production.
+- **Multi-Agent Analysis:** Coordinate AI-assisted investigation of different evidence and connect the findings.
+- **Evidence-Linked Findings:** Show which evidence supports a proposed cause and make uncertainty clear.
+- **Developer Control and Privacy:** Let developers choose what evidence to analyze, with privacy safeguards and consent for any external AI processing.
+- **Read-Only Approach:** Inspect approved evidence without running project code or changing project files.
+- **Evaluation:** Use reproducible benchmarks based on synthetic software failure scenarios.
+
+## Current Prototype
+
+The current prototype focuses on extracting evidence from approved project files, especially application logs, source code, and stack traces. It can optionally use an LLM to generate hypotheses linked to supporting evidence. Broader investigation across databases, networks, and other system components is part of the project vision and may not yet be implemented.
+
+See [Project Vision and Current State](project-vision.md) for the intended workflow and current gaps, and [RootLens AI Milestones](../milestones.md/milestones.md) for the staged roadmap.
 
 ## Tech Stack
 

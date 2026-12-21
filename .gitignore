@@ -28,11 +28,6 @@ frontend/dist/
 Thumbs.db
 desktop.ini
 
-.idea/
-INSTRUCTIONS.md
-
-# Local source notes; maintained project documentation is tracked separately
-/notes.md
-
-# Original logo drop; the frontend and README use copies under their asset directories
-/Root Lens.png
+# For maintainer
+milestones.md
+project-vision.md
