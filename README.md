@@ -54,3 +54,10 @@ uv run python main.py "samples/incidents/application logs/no_err.log"
 
 The analyzer returns the original lines marked `ERROR`, `FATAL`, or
 `CRITICAL` in an `errors` list. It does not infer a root cause.
+
+## Stack-trace analyzer
+
+`rootlens_ai.stack_trace_analyzer.analyze_stack_trace(trace_text)` parses
+Python traceback text and returns the exception type, message, frames, and
+original trace text. Unrecognized or missing details are returned as `None`
+or an empty list.
