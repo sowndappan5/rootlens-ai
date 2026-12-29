@@ -61,3 +61,9 @@ The analyzer returns the original lines marked `ERROR`, `FATAL`, or
 Python traceback text and returns the exception type, message, frames, and
 original trace text. Unrecognized or missing details are returned as `None`
 or an empty list.
+
+## Combined analysis
+
+`rootlens_ai.investigation_graph.analyze_incident()` runs the log and
+stack-trace agents in one LangGraph workflow. Pass either or both text inputs;
+each result stays separate, and an omitted input is returned as `None`.
