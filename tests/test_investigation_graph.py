@@ -32,7 +32,14 @@ class InvestigationGraphTest(unittest.TestCase):
         )
         self.assertEqual(
             result["stack_trace_analysis"]["frames"],
-            [{"file": "app.py", "line": 7, "function": "run"}],
+            [
+                {
+                    "file": "app.py",
+                    "line": 7,
+                    "function": "run",
+                    "trace_line": 2,
+                }
+            ],
         )
 
     def test_runs_log_agent_without_stack_trace(self):

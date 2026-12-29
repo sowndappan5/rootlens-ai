@@ -18,7 +18,14 @@ class StackTraceAnalyzerTest(unittest.TestCase):
         self.assertEqual(result["message"], "bad input")
         self.assertEqual(
             result["frames"],
-            [{"file": "app.py", "line": 12, "function": "run"}],
+            [
+                {
+                    "file": "app.py",
+                    "line": 12,
+                    "function": "run",
+                    "trace_line": 2,
+                }
+            ],
         )
         self.assertEqual(result["trace_text"], trace)
 

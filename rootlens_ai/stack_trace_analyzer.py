@@ -20,6 +20,7 @@ class StackTraceFrame(TypedDict):
     file: str
     line: int
     function: str | None
+    trace_line: int
 
 
 class StackTraceDetails(TypedDict):
@@ -42,7 +43,7 @@ def _extract_details(
     lines = trace_text.splitlines()
     frames: list[StackTraceFrame] = []
 
-    for line in lines:
+    for trace_line, line in enumerate(lines, start=1):
         match = _FRAME_PATTERN.match(line)
         if match:
             frames.append(
@@ -50,6 +51,7 @@ def _extract_details(
                     "file": match.group("file"),
                     "line": int(match.group("line")),
                     "function": match.group("function"),
+                    "trace_line": trace_line,
                 }
             )
 

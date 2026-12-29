@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from rootlens_ai.log_analyzer import analyze_log_text
+from rootlens_ai.investigation_graph import analyze_incident
 
 
 SAMPLE_LOG = (
@@ -24,9 +24,11 @@ def main():
     )
     args = parser.parse_args()
 
-    log_text = args.log_file.read_text(encoding="utf-8")
-    result = analyze_log_text(log_text)
-    for error in result["errors"]:
+    result = analyze_incident(
+        log_text=args.log_file.read_text(encoding="utf-8"),
+        log_source_reference=str(args.log_file),
+    )
+    for error in result["log_analysis"]["errors"]:
         print(error)
 
 

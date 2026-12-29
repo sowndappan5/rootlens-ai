@@ -67,3 +67,6 @@ or an empty list.
 `rootlens_ai.investigation_graph.analyze_incident()` runs the log and
 stack-trace agents in one LangGraph workflow. Pass either or both text inputs;
 each result stays separate, and an omitted input is returned as `None`.
+It also returns an `evidence` list with stable IDs, source references,
+locations, timestamps when present, extracted content, and original text.
+These records are observations; the graph does not infer a cause.
