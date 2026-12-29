@@ -1,0 +1,2 @@
+2026-12-29T15:02:18Z INFO image-worker configuration reload started
+2026-12-29T15:02:18Z ERROR image-worker configuration reload rejected: RETRY_LIMIT must be an integer

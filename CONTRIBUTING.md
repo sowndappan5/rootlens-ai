@@ -2,7 +2,7 @@
 
 Thanks for helping improve RootLens AI. Contributions should preserve its
 focus on evidence-backed, traceable, and appropriately uncertain
-investigations.
+investigations, and keep agent responsibilities and graph state explicit.
 
 ## Development setup
 
@@ -14,8 +14,10 @@ repository root:
 python -m unittest discover -s tests -v
 ```
 
-The project currently uses only the Python standard library. If a change
-requires another dependency, explain why and keep it narrowly scoped.
+The incident intake currently uses only the Python standard library.
+LangGraph and LangChain are the selected frameworks for orchestration and
+agent integrations; add their dependencies when implementing code that uses
+them. Keep added dependencies narrowly scoped.
 
 ## Pull requests
 
