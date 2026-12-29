@@ -65,8 +65,26 @@ or an empty list.
 ## Combined analysis
 
 `rootlens_ai.investigation_graph.analyze_incident()` runs the log and
-stack-trace agents in one LangGraph workflow. Pass either or both text inputs;
-each result stays separate, and an omitted input is returned as `None`.
-It also returns an `evidence` list with stable IDs, source references,
-locations, timestamps when present, extracted content, and original text.
-These records are observations; the graph does not infer a cause.
+stack-trace agents and builds source-linked evidence. Pass a LangChain chat
+model to enable the supervisor:
+
+```python
+from rootlens_ai.investigation_graph import analyze_incident
+
+# `llm` is your configured LangChain chat model.
+result = analyze_incident(
+    log_text=log_text,
+    log_source_reference="application.log",
+    available_sources=["code", "database"],
+    supervisor_model=llm,
+)
+```
+
+The supervisor returns one next step and the evidence IDs behind it; it does
+not diagnose a root cause. If it chooses a source, the graph returns a source
+request and does not connect to that source until a connector is implemented.
+An omitted log or trace remains `None`. Evidence records have stable IDs,
+source references, locations, timestamps when present, extracted content,
+and original text.
+Evidence content is sent to the configured LangChain model for routing, so
+use a model approved for the incident data.
