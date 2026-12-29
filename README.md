@@ -40,38 +40,17 @@ uv run python -m unittest discover -s tests -v
 ## Repository layout
 
 - `rootlens_ai/` — application package.
-- `samples/` — sample incident manifests and original diagnostic inputs.
+- `samples/incidents/application logs/` — sample logs with and without errors.
 - `tests/` — automated tests.
-
-## Incident input
-
-`rootlens_ai.intake.load_incident()` accepts a UTF-8 JSON manifest with a
-required description and optional references to local diagnostic files:
-
-```json
-{
-  "description": "Checkout requests are failing.",
-  "logs": ["application.log"],
-  "stack_trace_file": "stack_trace.txt"
-}
-```
-
-Log files use the `.log` extension and stack traces use `.txt`. References
-must stay in the manifest's directory; each diagnostic file is limited to
-1 MiB and the manifest to 64 KiB. Original text and relative source references
-are retained in the loaded incident. See
-`samples/incidents/checkout-timeout/incident.json` and
-`samples/incidents/worker-config-reload/incident.json` for examples.
 
 ## Log analyzer
 
-Run the LangGraph log analyzer on the bundled sample or a manifest of your
-own:
+Run the LangGraph log analyzer on the bundled sample or any `.log` file:
 
 ```text
 uv run python main.py
-uv run python main.py path/to/incident.json
+uv run python main.py "samples/incidents/application logs/no_err.log"
 ```
 
-It prints the original log lines marked `ERROR`, `FATAL`, or `CRITICAL`, or
-`No error records found.` It does not infer a root cause.
+The analyzer returns the original lines marked `ERROR`, `FATAL`, or
+`CRITICAL` in an `errors` list. It does not infer a root cause.

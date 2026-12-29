@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "src/payment/checkout.py", line 84, in authorize
-    return gateway.authorize(order)
-  File "src/payment/gateway.py", line 42, in authorize
-    return client.post("/authorize", json=payload, timeout=2)
-requests.exceptions.ReadTimeout: payment gateway did not respond within 2 seconds

@@ -1,4 +1,0 @@
-{
-  "description": "A worker stopped processing jobs after its configuration was reloaded.",
-  "logs": ["worker.log"]
-}

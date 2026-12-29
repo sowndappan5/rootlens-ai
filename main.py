@@ -1,41 +1,33 @@
 import argparse
 from pathlib import Path
 
-from rootlens_ai.intake import load_incident
 from rootlens_ai.log_analyzer import analyze_log_text
 
 
-SAMPLE_MANIFEST = (
+SAMPLE_LOG = (
     Path(__file__).parent
     / "samples"
     / "incidents"
-    / "checkout-timeout"
-    / "incident.json"
+    / "application logs"
+    / "err.log"
 )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Find error records in an incident's logs.")
+    parser = argparse.ArgumentParser(description="Find error records in a log file.")
     parser.add_argument(
-        "incident",
+        "log_file",
         nargs="?",
         type=Path,
-        default=SAMPLE_MANIFEST,
-        help="incident JSON manifest (defaults to the checkout-timeout sample)",
+        default=SAMPLE_LOG,
+        help="log file to analyze (defaults to the bundled error sample)",
     )
     args = parser.parse_args()
 
-    incident = load_incident(args.incident)
-    errors = [
-        line
-        for log in incident.logs
-        for line in analyze_log_text(log.content)["errors"]
-    ]
-
-    if errors:
-        print("\n".join(errors))
-    else:
-        print("No error records found.")
+    log_text = args.log_file.read_text(encoding="utf-8")
+    result = analyze_log_text(log_text)
+    for error in result["errors"]:
+        print(error)
 
 
 if __name__ == "__main__":

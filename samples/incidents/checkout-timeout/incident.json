@@ -1,5 +1,0 @@
-{
-  "description": "Checkout requests began returning errors during payment authorization.",
-  "logs": ["application.log"],
-  "stack_trace_file": "stack_trace.txt"
-}
