@@ -1,0 +1,11 @@
+[project]
+name = "rootlens-ai"
+version = "0.1.0"
+description = "Evidence-driven multi-agent software incident investigation"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "langgraph>=1.0,<2.0",
+    "langchain-openai>=1.8.11",
+]

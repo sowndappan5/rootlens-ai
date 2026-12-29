@@ -22,24 +22,19 @@ guidelines.
 
 ## Development setup
 
-The intake module uses Python 3.11+ and the standard library. LangGraph and
-LangChain are the selected orchestration and agent frameworks; they will be
-added to the runtime as the graph and agents are implemented.
+Use Python 3.14+ and [uv](https://docs.astral.sh/uv/). LangGraph powers the
+log-analyzer graph; LangChain integrations are added as needed.
 
-Create and activate a virtual environment:
+Install the project dependencies:
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```text
+uv sync
 ```
-
-On macOS or Linux, use `python3 -m venv .venv` and
-`source .venv/bin/activate`.
 
 Run the baseline tests from the repository root:
 
 ```text
-python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
 ## Repository layout
@@ -67,3 +62,16 @@ must stay in the manifest's directory; each diagnostic file is limited to
 are retained in the loaded incident. See
 `samples/incidents/checkout-timeout/incident.json` and
 `samples/incidents/worker-config-reload/incident.json` for examples.
+
+## Log analyzer
+
+Run the LangGraph log analyzer on the bundled sample or a manifest of your
+own:
+
+```text
+uv run python main.py
+uv run python main.py path/to/incident.json
+```
+
+It prints the original log lines marked `ERROR`, `FATAL`, or `CRITICAL`, or
+`No error records found.` It does not infer a root cause.

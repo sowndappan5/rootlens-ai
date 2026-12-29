@@ -6,18 +6,17 @@ investigations, and keep agent responsibilities and graph state explicit.
 
 ## Development setup
 
-Use Python 3.11 or newer. Create and activate a virtual environment as
-described in the [README](README.md), then run the test suite from the
+Use Python 3.14 or newer and install dependencies with `uv sync` as
+described in the [README](README.md). Run the test suite from the
 repository root:
 
 ```text
-python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
-The incident intake currently uses only the Python standard library.
-LangGraph and LangChain are the selected frameworks for orchestration and
-agent integrations; add their dependencies when implementing code that uses
-them. Keep added dependencies narrowly scoped.
+Keep LangGraph state and agent outputs simple and evidence-linked. Use
+LangChain model integrations only when a task actually requires model
+reasoning; deterministic extraction should remain deterministic.
 
 ## Pull requests
 
