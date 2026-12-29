@@ -64,27 +64,47 @@ or an empty list.
 
 ## Combined analysis
 
-`rootlens_ai.investigation_graph.analyze_incident()` runs the log and
-stack-trace agents and builds source-linked evidence. Pass a LangChain chat
-model to enable the supervisor:
+### Which agents use AI?
+
+- **Deterministic:** Log Analyzer finds marked error lines; Stack-Trace
+  Analyzer extracts exceptions and frames; Evidence Builder preserves source
+  locations; Code Context reads bounded excerpts under an approved project
+  root. These agents do not need an LLM.
+- **AI:** Supervisor examines the collected evidence and chooses one next
+  action. It does not diagnose the root cause. Future hypothesis generation
+  may use AI, while source retrieval, evidence correlation, and report
+  formatting should remain deterministic.
+- **Not connected yet:** Database and network choices return a source request;
+  they do not query those systems.
+
+### LangGraph flow
+
+The log and stack-trace agents run in parallel, then evidence is built and
+sent to the Supervisor. The Supervisor can route to Code Context (when a
+source root is approved), return a database/network source request, ask for
+input, or stop. Each invocation makes at most one routing decision; source
+requests do not trigger unimplemented connectors.
+
+Use the configured Groq-compatible LangChain model to print the Mermaid
+source for the graph. Printing the string does not call the model:
 
 ```python
-from rootlens_ai.investigation_graph import analyze_incident
+import os
 
-# `llm` is your configured LangChain chat model.
-result = analyze_incident(
-    log_text=log_text,
-    log_source_reference="application.log",
-    available_sources=["code", "database"],
-    supervisor_model=llm,
+from langchain_openai import ChatOpenAI
+from rootlens_ai.investigation_graph import get_investigation_graph_mermaid
+
+llm = ChatOpenAI(
+    api_key=os.environ["GROQ_API_KEY"],
+    base_url="https://api.groq.com/openai/v1",
+    model="openai/gpt-oss-20b",
 )
+
+print(get_investigation_graph_mermaid(llm, source_root="."))
 ```
 
-The supervisor returns one next step and the evidence IDs behind it; it does
-not diagnose a root cause. If it chooses a source, the graph returns a source
-request and does not connect to that source until a connector is implemented.
-An omitted log or trace remains `None`. Evidence records have stable IDs,
-source references, locations, timestamps when present, extracted content,
-and original text.
-Evidence content is sent to the configured LangChain model for routing, so
-use a model approved for the incident data.
+The printed Mermaid text can be rendered by a Mermaid viewer. To run an
+investigation, call `analyze_incident(..., supervisor_model=llm,
+available_sources=["code"], source_root=".")`; include a stack trace for
+Code Context to retrieve frame excerpts. The supervisor receives evidence
+content, so use a model approved for the incident data.

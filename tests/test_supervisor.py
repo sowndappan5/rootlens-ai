@@ -1,7 +1,10 @@
 import unittest
 from pathlib import Path
 
-from rootlens_ai.investigation_graph import analyze_incident
+from rootlens_ai.investigation_graph import (
+    analyze_incident,
+    get_investigation_graph_mermaid,
+)
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +73,7 @@ class SupervisorTest(unittest.TestCase):
                 log_text="ERROR database timeout",
                 available_sources=["code"],
                 supervisor_model=model,
+                source_root=REPOSITORY_ROOT,
             )
 
     def test_rejects_unknown_evidence_reference(self):
@@ -86,6 +90,7 @@ class SupervisorTest(unittest.TestCase):
                 log_text="ERROR request failed",
                 available_sources=["code"],
                 supervisor_model=model,
+                source_root=REPOSITORY_ROOT,
             )
 
     def test_requires_evidence_to_request_a_source(self):
@@ -102,6 +107,7 @@ class SupervisorTest(unittest.TestCase):
                 log_text="ERROR request failed",
                 available_sources=["code"],
                 supervisor_model=model,
+                source_root=REPOSITORY_ROOT,
             )
 
     def test_can_request_input_when_no_source_is_available(self):
@@ -137,6 +143,59 @@ class SupervisorTest(unittest.TestCase):
 
         self.assertEqual(result["status"], "stopped")
         self.assertNotIn("source_request", result)
+
+    def test_runs_deterministic_code_context_after_supervisor_selects_code(self):
+        model = FakeModel(
+            {
+                "next_action": "code",
+                "reason": "The traceback points to the failing source line.",
+                "evidence_ids": ["evidence-002"],
+            }
+        )
+        trace_text = (
+            "Traceback (most recent call last):\n"
+            '  File "main.py", line 1, in main\n'
+            "RuntimeError: failed"
+        )
+
+        result = analyze_incident(
+            stack_trace_text=trace_text,
+            available_sources=["code"],
+            supervisor_model=model,
+            source_root=REPOSITORY_ROOT,
+        )
+
+        self.assertEqual(result["status"], "code_context_ready")
+        self.assertEqual(result["code_context"][0]["status"], "resolved")
+        self.assertEqual(result["code_context"][0]["source_reference"], "main.py")
+        self.assertEqual(result["evidence"][-1]["source_type"], "code")
+
+    def test_code_source_requires_an_approved_root(self):
+        model = FakeModel(
+            {
+                "next_action": "stop",
+                "reason": "No investigation step is available.",
+                "evidence_ids": [],
+            }
+        )
+
+        with self.assertRaisesRegex(ValueError, "source_root is required"):
+            analyze_incident(
+                available_sources=["code"],
+                supervisor_model=model,
+            )
+
+    def test_mermaid_includes_supervisor_and_code_context(self):
+        model = FakeModel({})
+
+        diagram = get_investigation_graph_mermaid(
+            model,
+            source_root=REPOSITORY_ROOT,
+        )
+
+        self.assertIn("supervisor", diagram)
+        self.assertIn("code_context", diagram)
+        self.assertIn("source_request", diagram)
 
 
 if __name__ == "__main__":

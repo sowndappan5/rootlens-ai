@@ -14,7 +14,7 @@ _LOG_TIMESTAMP = re.compile(
 
 class EvidenceRecord(TypedDict):
     evidence_id: str
-    source_type: Literal["log", "stack_trace"]
+    source_type: Literal["log", "stack_trace", "code"]
     source_reference: str
     location: str
     timestamp: str | None
@@ -29,7 +29,7 @@ def validate_evidence(records: list[EvidenceRecord]) -> None:
         evidence_id = record["evidence_id"]
         if not evidence_id or evidence_id in seen_ids:
             raise ValueError("Evidence IDs must be present and unique.")
-        if record["source_type"] not in {"log", "stack_trace"}:
+        if record["source_type"] not in {"log", "stack_trace", "code"}:
             raise ValueError(f"Unsupported evidence source: {record['source_type']}.")
         if record["record_type"] not in {"observation", "interpretation"}:
             raise ValueError(f"Unsupported evidence type: {record['record_type']}.")
