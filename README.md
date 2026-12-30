@@ -1,98 +1,123 @@
 # RootLens AI
 
-RootLens AI is a multi-agent software incident investigation platform
-designed around LangGraph and LangChain. It coordinates specialized
-investigation work over diagnostic evidence, connects related clues, and
-reports plausible causes with traceable support. It distinguishes
-observations from hypotheses, surfaces missing or conflicting evidence, and
-abstains when the evidence is insufficient.
+<p align="center">
+  <img src="root_lens.png" alt="RootLens AI logo" width="280" />
+</p>
 
-The investigation workflow is to accept an incident and diagnostic inputs,
-extract source-linked evidence, correlate records using reliable identifiers,
-evaluate possible explanations, and produce a report with evidence references,
-uncertainty, and practical next steps. The system prioritizes correctness and
-transparency over confident-sounding conclusions. LangGraph will provide
-stateful agent orchestration, while LangChain will provide model and tool
-integrations. Integrations are read-only by default, and sources are accessed
-only when relevant and authorized. The initial intake layer is kept
-framework-independent.
+<p align="center">
+  <strong>Evidence-Driven Software Incident Investigation</strong>
+</p>
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution
-guidelines.
+<p align="center">
+  A Python prototype that connects log and stack-trace evidence, checks
+  approved source code, and produces an evidence-linked investigation report.
+</p>
 
-## Development setup
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.14+-3776AB?logo=python&logoColor=white" alt="Python 3.14+" />
+  <img src="https://img.shields.io/badge/LangGraph-orchestration-6B46C1" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/LangChain-models-1C3C3C" alt="LangChain" />
+  <img src="https://img.shields.io/badge/Prototype-early_stage-orange" alt="Early-stage prototype" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-blue" alt="Apache 2.0 license" />
+</p>
 
-Use Python 3.14+ and [uv](https://docs.astral.sh/uv/). LangGraph powers the
-log-analyzer graph; LangChain integrations are added as needed.
+## Overview
 
-Install the project dependencies:
+RootLens AI is an early-stage, evidence-driven debugging prototype. It
+extracts error lines and Python traceback details, preserves where each
+observation came from, correlates records that share request or trace IDs,
+and can inspect a bounded excerpt from explicitly approved local source code.
 
-```text
+An optional LangChain model can choose the next investigation step, propose
+evidence-cited hypotheses, and assess those hypotheses against the supplied
+evidence. The report keeps observations, hypotheses, AI assessments, and
+evidence gaps separate. An AI assessment marked `supported` is not proof of
+causation or a guaranteed root cause.
+
+RootLens is designed to inspect approved evidence without executing the
+investigated project or changing its files. Review the data-handling notes
+below before enabling an external model.
+
+## Project Goals
+
+- **Evidence-led investigation:** Keep findings linked to source references
+  and locations.
+- **Small, focused agents:** Use deterministic Python for parsing,
+  correlation, code excerpt retrieval, and report assembly; use AI only for
+  bounded planning and reasoning.
+- **Transparent uncertainty:** Separate observed facts, hypotheses,
+  assessments, and missing evidence.
+- **Developer control and privacy:** Inspect only supplied or approved
+  evidence and make external model processing explicit.
+- **Read-only investigation:** Do not execute the target project or alter its
+  code, logs, database, or infrastructure.
+- **Incremental development:** Add external evidence connectors only after
+  their access and read-only scope are defined.
+
+## Current Prototype
+
+The current local workflow can:
+
+- Find log lines marked `ERROR`, `FATAL`, or `CRITICAL`.
+- Parse Python exception details and traceback frames.
+- Create source-linked evidence records and correlate shared request/trace
+  identifiers. It does not treat timestamps alone as proof of a relationship.
+- Read a small code excerpt for a traceback frame within an approved local
+  source root.
+- Optionally use a configured LangChain chat model for the supervisor,
+  hypothesis generation, and hypothesis assessment.
+- Build a deterministic report separating observations, hypotheses,
+  assessments, and evidence gaps.
+
+Database, network, and MCP connectors are not implemented. A request to
+inspect one of those sources does not access it. The command-line entry point
+currently runs the deterministic log analyzer; the full investigation graph
+is called through the Python API shown below.
+
+## Tech Stack
+
+- **Language:** Python 3.14+
+- **Orchestration:** LangGraph
+- **Model integration:** LangChain and `langchain-openai` (OpenAI-compatible
+  providers, including the configured Groq-compatible endpoint)
+- **Dependencies and environment:** `uv`
+- **Tests:** Python `unittest`
+
+## Getting Started
+
+Install dependencies from the repository root:
+
+```powershell
 uv sync
 ```
 
-Run the baseline tests from the repository root:
+Run the tests:
 
-```text
+```powershell
 uv run python -m unittest discover -s tests -v
 ```
 
-## Repository layout
+Run the standalone deterministic log analyzer:
 
-- `rootlens_ai/` — application package.
-- `samples/incidents/application logs/` — sample logs with and without errors.
-- `tests/` — automated tests.
-
-## Log analyzer
-
-Run the LangGraph log analyzer on the bundled sample or any `.log` file:
-
-```text
+```powershell
 uv run python main.py
 uv run python main.py "samples/incidents/application logs/no_err.log"
 ```
 
-The analyzer returns the original lines marked `ERROR`, `FATAL`, or
-`CRITICAL` in an `errors` list. It does not infer a root cause.
+## Run an Investigation
 
-## Stack-trace analyzer
-
-`rootlens_ai.stack_trace_analyzer.analyze_stack_trace(trace_text)` parses
-Python traceback text and returns the exception type, message, frames, and
-original trace text. Unrecognized or missing details are returned as `None`
-or an empty list.
-
-## Combined analysis
-
-### Which agents use AI?
-
-- **Deterministic:** Log Analyzer finds marked error lines; Stack-Trace
-  Analyzer extracts exceptions and frames; Evidence Builder preserves source
-  locations; Code Context reads bounded excerpts under an approved project
-  root. These agents do not need an LLM.
-- **AI:** Supervisor examines the collected evidence and chooses one next
-  action. It does not diagnose the root cause. Future hypothesis generation
-  may use AI, while source retrieval, evidence correlation, and report
-  formatting should remain deterministic.
-- **Not connected yet:** Database and network choices return a source request;
-  they do not query those systems.
-
-### LangGraph flow
-
-The log and stack-trace agents run in parallel, then evidence is built and
-sent to the Supervisor. The Supervisor can route to Code Context (when a
-source root is approved), return a database/network source request, ask for
-input, or stop. Each invocation makes at most one routing decision; source
-requests do not trigger unimplemented connectors.
-
-Use the configured Groq-compatible LangChain model to print the Mermaid
-source for the graph. Printing the string does not call the model:
+The full graph accepts log text, an optional Python traceback, and an
+optional chat model. Set `GROQ_API_KEY` in your environment before using the
+example model configuration. Do not put keys in source files or incident
+payloads.
 
 ```python
 import os
+from pathlib import Path
+from pprint import pprint
 
 from langchain_openai import ChatOpenAI
-from rootlens_ai.investigation_graph import get_investigation_graph_mermaid
+from rootlens_ai.investigation_graph import analyze_incident
 
 llm = ChatOpenAI(
     api_key=os.environ["GROQ_API_KEY"],
@@ -100,11 +125,81 @@ llm = ChatOpenAI(
     model="openai/gpt-oss-20b",
 )
 
-print(get_investigation_graph_mermaid(llm, source_root="."))
+result = analyze_incident(
+    log_text=log_text,
+    log_source_reference="application.log",
+    stack_trace_text=traceback_text,
+    stack_trace_source_reference="incident traceback",
+    available_sources=["code"],
+    source_root=Path(r"D:\projects\my-app"),
+    supervisor_model=llm,
+)
+
+pprint(result["report"])
 ```
 
-The printed Mermaid text can be rendered by a Mermaid viewer. To run an
-investigation, call `analyze_incident(..., supervisor_model=llm,
-available_sources=["code"], source_root=".")`; include a stack trace for
-Code Context to retrieve frame excerpts. The supervisor receives evidence
-content, so use a model approved for the incident data.
+The traceback file path must resolve inside `source_root` for Code Context to
+read it. `available_sources=["code"]` allows the supervisor to choose code
+inspection; it does not force that choice. Without a `supervisor_model`, the
+graph runs deterministic analysis and reporting only.
+
+### LangGraph Flow
+
+```mermaid
+flowchart TD
+  A[Incident Input] --> B[Log Analyzer<br/>Deterministic]
+  A --> C[Stack-Trace Analyzer<br/>Deterministic]
+  B --> D[Evidence Builder<br/>Deterministic]
+  C --> D
+  D --> E[Evidence Correlation<br/>Deterministic]
+  E --> F[Supervisor<br/>AI, optional]
+  F -. Code selected .-> G[Code Context<br/>Deterministic, approved root]
+  G --> H[Add Code Evidence]
+  H --> E
+  F -. Database or network selected .-> I[Source Request Only<br/>Connector not implemented]
+  F -. Hypothesis selected .-> J[Hypothesis Generation<br/>AI]
+  J --> K[Hypothesis Assessment<br/>AI with citation validation]
+  F -. Ask for input or stop .-> L[Finish]
+  I --> M[Deterministic Report]
+  K --> M
+  L --> M
+```
+
+To print the Mermaid source for the configured graph:
+
+```python
+from pathlib import Path
+from rootlens_ai.investigation_graph import get_investigation_graph_mermaid
+
+print(get_investigation_graph_mermaid(llm, source_root=Path.cwd()))
+```
+
+Paste the printed Mermaid text into a Mermaid viewer to render it. Building
+the graph does not call the model; running an investigation with `llm` does.
+
+### Evidence and Model Data
+
+Log and traceback text is treated as untrusted input. When the supervisor,
+hypothesis generator, or verifier is enabled, the corresponding evidence is
+sent to the configured model provider. Use only a provider approved for that
+data, and sanitize private, customer, or secret values before analysis.
+
+## Contributing
+
+RootLens AI welcomes focused contributions. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and contribution
+guidelines.
+
+- [Open Issues](https://github.com/sowndappan5/rootlens-ai/issues)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
+
+## License
+
+RootLens AI is licensed under the [Apache License 2.0](LICENSE).
+
+---
+
+<p align="center">
+  <strong>Evidence first. AI assistance second. Developer verification always.</strong>
+</p>

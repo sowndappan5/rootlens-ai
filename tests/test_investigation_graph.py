@@ -41,6 +41,10 @@ class InvestigationGraphTest(unittest.TestCase):
                 }
             ],
         )
+        self.assertEqual(
+            len(result["report"]["observed_facts"]),
+            len(result["evidence"]),
+        )
 
     def test_runs_log_agent_without_stack_trace(self):
         result = analyze_incident(

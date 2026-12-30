@@ -6,6 +6,7 @@ from typing import Literal, NotRequired, TypedDict
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
+from rootlens_ai.correlation import EvidenceCorrelation
 from rootlens_ai.evidence import EvidenceRecord
 
 
@@ -39,6 +40,7 @@ class SourceRequest(TypedDict):
 class SupervisorState(TypedDict):
     evidence: NotRequired[list[EvidenceRecord]]
     available_sources: NotRequired[list[SourceName]]
+    correlations: NotRequired[list[EvidenceCorrelation]]
 
 
 def build_supervisor_node(model: BaseChatModel):
@@ -47,6 +49,7 @@ def build_supervisor_node(model: BaseChatModel):
     def decide(state: SupervisorState) -> dict[str, dict[str, object]]:
         evidence = state.get("evidence", [])
         available_sources = state.get("available_sources", [])
+        correlations = state.get("correlations", [])
         unsupported_sources = set(available_sources) - SOURCE_NAMES
         if unsupported_sources:
             names = ", ".join(sorted(unsupported_sources))
@@ -70,6 +73,8 @@ def build_supervisor_node(model: BaseChatModel):
             "or stop if no useful step remains. Do not claim a root cause. "
             "Only cite evidence IDs included in the supplied evidence.\n"
             f"available_sources={json.dumps(available_sources)}\n"
+            "Correlations are identifier-based links, not proof of cause.\n"
+            f"correlations={json.dumps(correlations)}\n"
             f"evidence={json.dumps(context)}"
         )
         response = structured_model.invoke(prompt)

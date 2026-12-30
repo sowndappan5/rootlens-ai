@@ -19,15 +19,19 @@ SAMPLE_LOG = (
 
 class FakeModel:
     def __init__(self, response):
-        self.response = response
+        self.responses = response if isinstance(response, list) else [response]
         self.prompt = ""
+        self.prompts = []
 
     def with_structured_output(self, schema):
         return self
 
     def invoke(self, prompt):
         self.prompt = prompt
-        return self.response
+        self.prompts.append(prompt)
+        if len(self.responses) > 1:
+            return self.responses.pop(0)
+        return self.responses[0]
 
 
 class SupervisorTest(unittest.TestCase):
@@ -126,6 +130,10 @@ class SupervisorTest(unittest.TestCase):
 
         self.assertEqual(result["status"], "needs_input")
         self.assertNotIn("source_request", result)
+        self.assertEqual(
+            result["report"]["decision_reason"],
+            "No connected source can explain the failure yet.",
+        )
 
     def test_can_stop_when_no_more_source_is_needed(self):
         model = FakeModel(
@@ -146,29 +154,77 @@ class SupervisorTest(unittest.TestCase):
 
     def test_runs_deterministic_code_context_after_supervisor_selects_code(self):
         model = FakeModel(
+            [
+                {
+                    "next_action": "code",
+                    "reason": "The traceback points to the failing source line.",
+                    "evidence_ids": ["evidence-003"],
+                },
+                {
+                    "next_action": "hypothesis",
+                    "reason": "The local source excerpt completes this evidence pass.",
+                    "evidence_ids": ["evidence-003"],
+                },
+            ]
+        )
+        hypothesis_model = FakeModel(
             {
-                "next_action": "code",
-                "reason": "The traceback points to the failing source line.",
-                "evidence_ids": ["evidence-002"],
+                "hypotheses": [
+                    {
+                        "statement": "The failure may originate in main().",
+                        "evidence_ids": ["evidence-004"],
+                    }
+                ]
+            }
+        )
+        verifier_model = FakeModel(
+            {
+                "results": [
+                    {
+                        "hypothesis_id": "hypothesis-001",
+                        "status": "insufficient",
+                        "reason": "The excerpt alone cannot confirm the failure cause.",
+                        "evidence_ids": ["evidence-004"],
+                    }
+                ]
             }
         )
         trace_text = (
             "Traceback (most recent call last):\n"
             '  File "main.py", line 1, in main\n'
-            "RuntimeError: failed"
+            "RuntimeError: failed request_id=req-42"
         )
 
         result = analyze_incident(
+            log_text="ERROR request_id=req-42 database timeout",
             stack_trace_text=trace_text,
             available_sources=["code"],
             supervisor_model=model,
             source_root=REPOSITORY_ROOT,
+            hypothesis_model=hypothesis_model,
+            verifier_model=verifier_model,
         )
 
-        self.assertEqual(result["status"], "code_context_ready")
+        self.assertEqual(result["status"], "insufficient_evidence")
         self.assertEqual(result["code_context"][0]["status"], "resolved")
         self.assertEqual(result["code_context"][0]["source_reference"], "main.py")
         self.assertEqual(result["evidence"][-1]["source_type"], "code")
+        self.assertEqual(len(result["correlations"]), 1)
+        self.assertEqual(
+            result["hypotheses"][0]["evidence_ids"],
+            ["evidence-004"],
+        )
+        self.assertEqual(
+            result["verifications"][0]["status"],
+            "insufficient",
+        )
+        self.assertEqual(
+            result["report"]["unverified_hypotheses"][0]["verification_status"],
+            "insufficient",
+        )
+        self.assertIn("request_id", model.prompts[0])
+        self.assertIn("correlations=", model.prompts[0])
+        self.assertIn("available_sources=[]", model.prompts[1])
 
     def test_code_source_requires_an_approved_root(self):
         model = FakeModel(
@@ -194,7 +250,11 @@ class SupervisorTest(unittest.TestCase):
         )
 
         self.assertIn("supervisor", diagram)
+        self.assertIn("correlate_evidence", diagram)
         self.assertIn("code_context", diagram)
+        self.assertIn("hypothesis_generation", diagram)
+        self.assertIn("hypothesis_verification", diagram)
+        self.assertIn("report", diagram)
         self.assertIn("source_request", diagram)
 
 

@@ -1,32 +1,102 @@
-# Contributing
+# Contributing to RootLens AI
 
-Thanks for helping improve RootLens AI. Contributions should preserve its
-focus on evidence-backed, traceable, and appropriately uncertain
-investigations, and keep agent responsibilities and graph state explicit.
+Thank you for your interest in contributing! We welcome contributions from
+developers of all experience levels.
 
-## Development setup
+## Ways to Contribute
 
-Use Python 3.14 or newer and install dependencies with `uv sync` as
-described in the [README](README.md). Run the test suite from the
-repository root:
+- Report bugs
+- Suggest features
+- Improve documentation
+- Fix existing issues
+- Add focused functionality
+- Write or improve tests
 
-```text
-uv run python -m unittest discover -s tests -v
-```
+## Getting Started
 
-Keep LangGraph state and agent outputs simple and evidence-linked. Use
-LangChain model integrations only when a task actually requires model
-reasoning; deterministic extraction should remain deterministic.
+1. Fork the repository and clone your fork.
+2. Install Python 3.14 or newer and [`uv`](https://docs.astral.sh/uv/).
+3. Install dependencies from the repository root:
 
-## Pull requests
+   ```powershell
+   uv sync
+   ```
 
-- Create a short-lived branch named for the change, such as
-  `feature/log-parsing`, `fix/input-validation`, or `docs/setup`.
-- Keep each pull request focused and describe the problem, approach, and
-  behavior changed.
-- Add or update focused tests and report the commands you ran.
-- Preserve source references for findings and distinguish observed evidence
-  from interpretations.
-- Keep external integrations read-only unless a change is explicitly reviewed
-  and approved to do otherwise.
-- Request review before merging.
+4. Run the tests:
+
+   ```powershell
+   uv run python -m unittest discover -s tests -v
+   ```
+
+5. To try the deterministic log analyzer:
+
+   ```powershell
+   uv run python main.py
+   ```
+
+   The optional LangChain model integration requires an approved provider
+   configuration. Never commit API keys.
+
+There is currently no frontend or FastAPI server in this repository.
+Database, network, and MCP connectors are not implemented.
+
+## Finding Issues
+
+Check the GitHub Issues section for work labeled **good first issue**,
+**help wanted**, **bug**, or **enhancement**. If an issue is unclear, ask
+before starting a large change.
+
+## Development Workflow
+
+1. Create a branch for your change.
+2. Make a focused change.
+3. Add or update tests for behavior changes.
+4. Run the test suite:
+
+   ```powershell
+   uv run python -m unittest discover -s tests -v
+   ```
+
+5. Review the diff, then commit and push your branch.
+6. Open a pull request describing the change and test results.
+
+## Coding Guidelines
+
+- Follow the existing Python style and keep changes focused.
+- Keep graph state and agent outputs simple, typed, and traceable.
+- Prefer deterministic code for parsing, source retrieval, correlation, and
+  report formatting. Use AI only when model reasoning is needed.
+- Treat logs, tracebacks, and source files as untrusted input.
+- Preserve evidence references and distinguish observations, hypotheses, and
+  AI assessments.
+- A model assessment such as `supported` is not proof of causation.
+- Investigate only supplied or explicitly approved sources. Do not execute
+  target-project code or modify user files, databases, or infrastructure.
+- Do not send evidence to an external model without user consent and an
+  approved provider. Sanitize secrets and personal data.
+- Avoid unnecessary dependencies and never commit API keys, credentials, or
+  private incident data.
+- Discuss substantial architecture or new external integrations before
+  implementation.
+
+## Pull Request Guidelines
+
+- Explain what changed and why.
+- Link the related issue when available.
+- Include focused tests for behavior changes.
+- Report the exact checks you ran and their results.
+- Mention limitations or follow-up work.
+
+## Reporting Bugs
+
+Include:
+
+- A short problem description
+- Steps to reproduce
+- Expected and actual behavior
+- Relevant error messages or screenshots, with private data removed
+
+## Community Guidelines
+
+Be respectful and constructive. Welcome contributors of all experience
+levels and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
