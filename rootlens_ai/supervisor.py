@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from rootlens_ai.correlation import EvidenceCorrelation
 from rootlens_ai.evidence import EvidenceRecord
+from rootlens_ai.intake import IncidentContext
 
 
 SourceName = Literal["database", "network", "code"]
@@ -41,6 +42,7 @@ class SupervisorState(TypedDict):
     evidence: NotRequired[list[EvidenceRecord]]
     available_sources: NotRequired[list[SourceName]]
     correlations: NotRequired[list[EvidenceCorrelation]]
+    incident_context: NotRequired[IncidentContext]
 
 
 def build_supervisor_node(model: BaseChatModel):
@@ -50,6 +52,7 @@ def build_supervisor_node(model: BaseChatModel):
         evidence = state.get("evidence", [])
         available_sources = state.get("available_sources", [])
         correlations = state.get("correlations", [])
+        incident_context = state.get("incident_context", {})
         unsupported_sources = set(available_sources) - SOURCE_NAMES
         if unsupported_sources:
             names = ", ".join(sorted(unsupported_sources))
@@ -73,6 +76,7 @@ def build_supervisor_node(model: BaseChatModel):
             "or stop if no useful step remains. Do not claim a root cause. "
             "Only cite evidence IDs included in the supplied evidence.\n"
             f"available_sources={json.dumps(available_sources)}\n"
+            f"incident_context={json.dumps(incident_context)}\n"
             "Correlations are identifier-based links, not proof of cause.\n"
             f"correlations={json.dumps(correlations)}\n"
             f"evidence={json.dumps(context)}"

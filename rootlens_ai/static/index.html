@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="RootLens AI — Evidence-driven production incident investigation."
+    />
+    <title>RootLens AI — Production Incident Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="RootLens AI home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>RootLens <span class="brand-light">AI</span></span>
+      </a>
+      <span class="local-tag"><span></span> Private local workspace</span>
+    </header>
+
+    <main>
+      <section class="dashboard-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">PRODUCTION INCIDENT RESPONSE</p>
+          <h1>Production application crashed?</h1>
+          <p>
+            Connect your project, upload your application log, and run a 7-step
+            evidence-driven investigation to uncover why it happened—not just
+            where.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <span class="lens-core">R</span>
+          <span class="signal signal-one"></span>
+          <span class="signal signal-two"></span>
+          <span class="signal signal-three"></span>
+        </div>
+      </section>
+
+      <form id="investigation-form" novalidate>
+        <!-- Step 1: Connect your project -->
+        <section class="panel setup-panel" id="step-project">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Connect your project</h2>
+              <p>Optional. Source code is inspected read-only and never executed.</p>
+            </div>
+          </div>
+
+          <div class="project-options">
+            <div class="project-option github-option">
+              <div class="option-icon github-icon" aria-hidden="true">GH</div>
+              <div class="option-copy">
+                <label for="github_url"><strong>GitHub repository URL</strong></label>
+                <input
+                  id="github_url"
+                  name="github_url"
+                  type="url"
+                  placeholder="https://github.com/org/service-repo"
+                />
+                <small>Paste a repository URL for project metadata context</small>
+              </div>
+            </div>
+
+            <label class="project-option upload-option" for="project_zip">
+              <span class="option-icon upload-icon" aria-hidden="true">↑</span>
+              <span class="option-copy">
+                <strong>Upload a project ZIP</strong>
+                <small id="zip-file-label">Private to this local server · up to 20 MB</small>
+              </span>
+              <span class="upload-action">Choose ZIP</span>
+            </label>
+            <input
+              id="project_zip"
+              name="project_zip"
+              type="file"
+              accept=".zip,application/zip"
+              hidden
+            />
+          </div>
+          <p id="project-status" class="inline-status" aria-live="polite">
+            No project connected yet. You can still investigate with logs.
+          </p>
+        </section>
+
+        <!-- Step 2: Configure evidence sources -->
+        <section class="panel setup-panel" id="step-evidence">
+          <div class="section-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h2>Configure evidence sources</h2>
+              <p>Application log is mandatory. Add optional sources to boost confidence.</p>
+            </div>
+          </div>
+
+          <!-- Mandatory: Application log -->
+          <div class="evidence-block mandatory-block">
+            <div class="evidence-block-header">
+              <div>
+                <h3>Application log <span class="required-badge">Mandatory</span></h3>
+                <p>Upload a <code>.log</code> or <code>.txt</code> file (or paste log lines below).</p>
+              </div>
+              <label class="upload-action secondary-upload" for="log_file">
+                Upload log file
+              </label>
+              <input
+                id="log_file"
+                name="log_file"
+                type="file"
+                accept=".log,.txt,text/plain"
+                hidden
+              />
+            </div>
+            <p id="log-file-status" class="inline-status" aria-live="polite"></p>
+            <textarea
+              id="log_text"
+              name="log_text"
+              rows="5"
+              class="code-input"
+              placeholder="Or paste application log lines here (e.g., ERROR 2026-12-30T10:15:00Z ...)"
+            ></textarea>
+          </div>
+
+          <!-- Optional sources (collapsible/toggleable) -->
+          <details id="optional-sources-details" class="optional-details">
+            <summary>
+              Optional evidence sources
+              <span>Stack traces · Database · API / Network logs · Any other</span>
+            </summary>
+
+            <div class="optional-sources-grid">
+              <!-- Stack traces -->
+              <div class="optional-source-card" data-source-key="stack_traces">
+                <div class="optional-card-header">
+                  <label class="toggle-label">
+                    <input type="checkbox" class="optional-toggle" data-target="opt-stack-body" />
+                    <strong>Stack traces</strong>
+                  </label>
+                  <span class="source-state">Optional</span>
+                </div>
+                <div id="opt-stack-body" class="optional-card-body" hidden>
+                  <div class="file-row">
+                    <label class="upload-action secondary-upload" for="stack_trace_file">
+                      Upload traceback
+                    </label>
+                    <input
+                      id="stack_trace_file"
+                      name="stack_trace_file"
+                      type="file"
+                      accept=".txt,.log,text/plain"
+                      hidden
+                    />
+                    <span id="stack-file-status" class="inline-status"></span>
+                  </div>
+                  <textarea
+                    id="stack_trace_text"
+                    name="stack_trace_text"
+                    rows="4"
+                    class="code-input"
+                    placeholder="Paste traceback or exception stack trace..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Database (read-only access) -->
+              <div class="optional-source-card" data-source-key="database">
+                <div class="optional-card-header">
+                  <label class="toggle-label">
+                    <input type="checkbox" class="optional-toggle" data-target="opt-db-body" />
+                    <strong>Database (read-only access)</strong>
+                  </label>
+                  <span class="source-state">Optional</span>
+                </div>
+                <div id="opt-db-body" class="optional-card-body" hidden>
+                  <textarea
+                    id="db_info"
+                    name="db_info"
+                    rows="3"
+                    class="code-input"
+                    placeholder="Read-only DB connection string, slow query snippet, lock/pool stats..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- API / Network logs -->
+              <div class="optional-source-card" data-source-key="network">
+                <div class="optional-card-header">
+                  <label class="toggle-label">
+                    <input type="checkbox" class="optional-toggle" data-target="opt-network-body" />
+                    <strong>API / Network logs</strong>
+                  </label>
+                  <span class="source-state">Optional</span>
+                </div>
+                <div id="opt-network-body" class="optional-card-body" hidden>
+                  <textarea
+                    id="api_network_logs"
+                    name="api_network_logs"
+                    rows="3"
+                    class="code-input"
+                    placeholder="HTTP 502/504 responses, gateway timeouts, upstream latency..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Any other -->
+              <div class="optional-source-card" data-source-key="other">
+                <div class="optional-card-header">
+                  <label class="toggle-label">
+                    <input type="checkbox" class="optional-toggle" data-target="opt-other-body" />
+                    <strong>Any other</strong>
+                  </label>
+                  <span class="source-state">Optional</span>
+                </div>
+                <div id="opt-other-body" class="optional-card-body" hidden>
+                  <textarea
+                    id="other_notes"
+                    name="other_notes"
+                    rows="3"
+                    placeholder="Recent deployments, config changes, environment notes..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <label class="ai-consent">
+            <input id="use_ai" name="use_ai" type="checkbox" />
+            <span>
+              <strong>Use external AI for hypothesis generation</strong>
+              <small>With your opt-in, incident details and selected evidence may be sent to the configured model provider.</small>
+            </span>
+          </label>
+
+          <div class="incident-actions">
+            <button id="submit-button" type="submit">
+              <span>Investigate</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+
+      <!-- Investigation Output -->
+      <section id="result-section" class="result-section" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">INVESTIGATION OUTPUT</p>
+            <h2>Root cause &amp; 7-step pipeline</h2>
+          </div>
+          <div class="result-badges">
+            <span id="confidence-badge" class="confidence-badge"></span>
+            <span id="result-status" class="status-badge"></span>
+          </div>
+        </div>
+
+        <!-- Confidence Meter + Reinvestigate CTA -->
+        <section id="confidence-panel" class="result-card confidence-card">
+          <div class="confidence-header">
+            <div>
+              <h3>Confidence score</h3>
+              <p id="confidence-rationale" class="confidence-rationale"></p>
+            </div>
+            <div class="confidence-score-num" id="confidence-score-num">0%</div>
+          </div>
+          <div class="confidence-meter-track" aria-hidden="true">
+            <div id="confidence-meter-fill" class="confidence-meter-fill"></div>
+          </div>
+          <div id="reinvestigate-banner" class="reinvestigate-banner" hidden>
+            <div>
+              <strong>Low confidence — more evidence recommended</strong>
+              <p id="reinvestigate-hint">
+                Add optional evidence sources (such as stack traces, database info, or API/network logs) and re-run.
+              </p>
+            </div>
+            <button id="reinvestigate-button" type="button" class="reinvestigate-btn">
+              Reinvestigate
+            </button>
+          </div>
+        </section>
+
+        <!-- Root Cause Explanation -->
+        <section id="root-cause-panel" class="result-card root-cause-card">
+          <h3>Root cause explanation <span class="why-tag">Why it happened, not just where</span></h3>
+          <div id="root-cause-content"></div>
+        </section>
+
+        <!-- 7-Step Pipeline -->
+        <section id="pipeline-panel" class="result-card">
+          <h3>7-step investigation pipeline</h3>
+          <ol id="pipeline-steps-list" class="pipeline-steps"></ol>
+        </section>
+
+        <!-- Supporting Evidence & Gaps -->
+        <div id="result-content"></div>
+      </section>
+    </main>
+
+    <footer>
+      RootLens AI <span>·</span> Evidence first. Developer verification always.
+    </footer>
+  </body>
+</html>

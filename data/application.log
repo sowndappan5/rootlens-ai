@@ -1,0 +1,22 @@
+2026-12-29 10:00:00 INFO Application started successfully
+2026-12-29 10:00:01 INFO Loading configuration files
+2026-12-29 10:00:02 DEBUG Database connection initialized
+2026-12-29 10:00:03 INFO Server running on port 8000
+
+2026-12-29 10:01:10 INFO User login request received
+2026-12-29 10:01:11 INFO User authentication successful
+
+2026-12-29 10:02:15 WARNING Database response is slow
+2026-12-29 10:02:18 ERROR Database connection timeout
+2026-12-29 10:02:19 ERROR Failed to execute SQL query
+2026-12-29 10:02:20 INFO Retrying database connection
+2026-12-29 10:02:23 INFO Database connection restored
+
+2026-12-29 10:03:10 INFO Processing payment request
+2026-12-29 10:03:11 ERROR Payment gateway returned HTTP 500
+2026-12-29 10:03:12 WARNING Payment retry initiated
+2026-12-29 10:03:15 INFO Payment processed successfully
+
+2026-12-29 10:04:00 DEBUG Memory usage: 85%
+2026-12-29 10:04:05 CRITICAL Memory usage exceeded safe limit
+2026-12-29 10:04:06 FATAL Application shutting down

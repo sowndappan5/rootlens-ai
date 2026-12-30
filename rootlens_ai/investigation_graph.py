@@ -9,6 +9,11 @@ from langgraph.graph import END, START, StateGraph
 from rootlens_ai.code_context import CodeContextItem, analyze_code_context
 from rootlens_ai.correlation import EvidenceCorrelation, correlate_evidence
 from rootlens_ai.evidence import EvidenceRecord, build_evidence, validate_evidence
+from rootlens_ai.evidence_sources import (
+    ExternalSourceName,
+    EvidenceSourceRegistry,
+    SourceCollectionRequest,
+)
 from rootlens_ai.hypothesis_agent import (
     HypothesisRecord,
     build_hypothesis_node,
@@ -17,6 +22,7 @@ from rootlens_ai.hypothesis_verifier import (
     HypothesisVerification,
     build_verification_node,
 )
+from rootlens_ai.intake import IncidentContext, IntakeState, build_intake_node
 from rootlens_ai.log_analyzer import analyze_log_text
 from rootlens_ai.report import (
     InvestigationReport,
@@ -33,6 +39,9 @@ from rootlens_ai.supervisor import (
 
 
 class InvestigationState(TypedDict):
+    incident_description: NotRequired[str | None]
+    incident_context: NotRequired[IncidentContext]
+    intake_questions: NotRequired[list[str]]
     log_text: NotRequired[str | None]
     log_source_reference: NotRequired[str | None]
     stack_trace_text: NotRequired[str | None]
@@ -47,9 +56,32 @@ class InvestigationState(TypedDict):
     report: NotRequired[InvestigationReport]
     available_sources: NotRequired[list[SourceName]]
     used_sources: NotRequired[list[SourceName]]
+    attempted_sources: NotRequired[list[SourceName]]
+    allowed_tools: NotRequired[list[str]]
+    investigation_round: NotRequired[int]
+    max_investigation_rounds: NotRequired[int]
+    correlation_window_seconds: NotRequired[int]
     supervisor_decision: NotRequired[dict[str, object]]
     source_request: NotRequired[SourceRequest]
     status: NotRequired[str]
+
+
+def _build_intake_node(model: BaseChatModel | None):
+    intake = build_intake_node(model)
+
+    def run(state: InvestigationState) -> dict[str, object]:
+        return intake(
+            {
+                "incident_description": state.get("incident_description"),
+                "incident_context": state.get("incident_context", {}),
+            }
+        )
+
+    return run
+
+
+def _route_after_correlation(state: InvestigationState) -> str:
+    return "report" if state.get("intake_questions") else "supervisor"
 
 
 def _run_log_analyzer(
@@ -86,38 +118,81 @@ def _build_evidence(state: InvestigationState) -> dict[str, list[EvidenceRecord]
 def _correlate_evidence(
     state: InvestigationState,
 ) -> dict[str, list[EvidenceCorrelation]]:
-    return {"correlations": correlate_evidence(state.get("evidence", []))}
+    context = state.get("incident_context", {})
+    return {
+        "correlations": correlate_evidence(
+            state.get("evidence", []),
+            time_window_seconds=state.get("correlation_window_seconds", 60),
+            incident_start=context.get("time_window_start"),
+            incident_end=context.get("time_window_end"),
+        )
+    }
 
 
 def _route_supervisor(
     state: InvestigationState,
     source_root: str | Path | None,
+    evidence_sources: EvidenceSourceRegistry | None,
 ) -> str:
     action = state["supervisor_decision"]["next_action"]
     if action == "code" and source_root is not None:
         return "code_context"
     if action == "hypothesis":
         return "hypothesis_generation"
+    if (
+        action in {"database", "network"}
+        and evidence_sources is not None
+        and action in evidence_sources.source_names
+    ):
+        return "collect_external_evidence"
     return "source_request" if action in SOURCE_NAMES else "finish"
 
 
-def _build_supervisor_node(model: BaseChatModel):
+def _build_supervisor_node(
+    model: BaseChatModel,
+    max_investigation_rounds: int,
+):
     decide = build_supervisor_node(model)
 
     def run(state: InvestigationState) -> dict[str, object]:
-        used_sources = set(state.get("used_sources", []))
+        investigation_round = state.get("investigation_round", 0)
+        if investigation_round >= max_investigation_rounds:
+            return {
+                "supervisor_decision": {
+                    "next_action": "stop",
+                    "reason": (
+                        "The maximum investigation rounds were reached; "
+                        "stopping to keep this investigation bounded."
+                    ),
+                    "evidence_ids": [],
+                },
+                "status": "round_limit_reached",
+            }
+
+        attempted_sources = list(state.get("attempted_sources", []))
+        attempted = set(attempted_sources)
         available_sources = [
             source
             for source in state.get("available_sources", [])
-            if source not in used_sources
+            if source not in attempted
         ]
-        return decide(
+        result = decide(
             {
                 "evidence": state.get("evidence", []),
                 "available_sources": available_sources,
                 "correlations": state.get("correlations", []),
+                "incident_context": state.get("incident_context", {}),
             }
         )
+        decision = result["supervisor_decision"]
+        next_action = decision["next_action"]
+        if next_action in SOURCE_NAMES and next_action not in attempted:
+            attempted_sources.append(next_action)
+        return {
+            **result,
+            "attempted_sources": attempted_sources,
+            "investigation_round": investigation_round + 1,
+        }
 
     return run
 
@@ -134,8 +209,56 @@ def _make_source_request(state: InvestigationState) -> dict[str, object]:
     }
 
 
+def _collect_external_evidence(
+    state: InvestigationState,
+    evidence_sources: EvidenceSourceRegistry,
+) -> dict[str, object]:
+    decision = state["supervisor_decision"]
+    action = decision["next_action"]
+    if action == "database":
+        source_name: ExternalSourceName = "database"
+    elif action == "network":
+        source_name = "network"
+    else:
+        raise ValueError("Only database or network collectors can run here.")
+    reason = decision["reason"]
+    evidence_ids = decision["evidence_ids"]
+    if not isinstance(reason, str) or not isinstance(evidence_ids, list):
+        raise ValueError("Supervisor source decision is malformed.")
+    if any(not isinstance(evidence_id, str) for evidence_id in evidence_ids):
+        raise ValueError("Supervisor source decision contains invalid evidence IDs.")
+    valid_evidence_ids = [
+        evidence_id
+        for evidence_id in evidence_ids
+        if isinstance(evidence_id, str)
+    ]
+
+    existing_evidence = state.get("evidence", [])
+    request: SourceCollectionRequest = {
+        "source": source_name,
+        "reason": reason,
+        "evidence_ids": valid_evidence_ids,
+        "incident_context": state.get("incident_context", {}),
+        "evidence": existing_evidence,
+        "max_results": 25,
+    }
+    new_evidence = evidence_sources.collect(request, existing_evidence)
+    evidence = [*existing_evidence, *new_evidence]
+    validate_evidence(evidence)
+    used_sources = list(state.get("used_sources", []))
+    if source_name not in used_sources:
+        used_sources.append(source_name)
+    return {
+        "evidence": evidence,
+        "used_sources": used_sources,
+        "status": "source_collected" if new_evidence else "source_collected_empty",
+    }
+
+
 def _finish_supervision(state: InvestigationState) -> dict[str, str]:
     action = state["supervisor_decision"]["next_action"]
+    if action == "stop" and state.get("status") == "round_limit_reached":
+        return {"status": "round_limit_reached"}
     statuses = {
         "hypothesis": "ready_for_hypothesis",
         "request_input": "needs_input",
@@ -238,15 +361,26 @@ def build_investigation_graph(
     source_root: str | Path | None = None,
     hypothesis_model: BaseChatModel | None = None,
     verifier_model: BaseChatModel | None = None,
+    intake_model: BaseChatModel | None = None,
+    max_investigation_rounds: int = 3,
+    evidence_sources: EvidenceSourceRegistry | None = None,
 ):
+    if not 1 <= max_investigation_rounds <= 5:
+        raise ValueError("max_investigation_rounds must be between 1 and 5.")
+
     builder = StateGraph(InvestigationState)
+    builder.add_node(
+        "intake",
+        _build_intake_node(intake_model or supervisor_model),
+    )
     builder.add_node("log_analyzer", _run_log_analyzer)
     builder.add_node("stack_trace_analyzer", _run_stack_trace_analyzer)
     builder.add_node("build_evidence", _build_evidence)
     builder.add_node("correlate_evidence", _correlate_evidence)
     builder.add_node("report", _build_report_node)
-    builder.add_edge(START, "log_analyzer")
-    builder.add_edge(START, "stack_trace_analyzer")
+    builder.add_edge(START, "intake")
+    builder.add_edge("intake", "log_analyzer")
+    builder.add_edge("intake", "stack_trace_analyzer")
     builder.add_edge(["log_analyzer", "stack_trace_analyzer"], "build_evidence")
 
     if supervisor_model is None:
@@ -254,7 +388,10 @@ def build_investigation_graph(
         builder.add_edge("correlate_evidence", "report")
         builder.add_edge("report", END)
     else:
-        builder.add_node("supervisor", _build_supervisor_node(supervisor_model))
+        builder.add_node(
+            "supervisor",
+            _build_supervisor_node(supervisor_model, max_investigation_rounds),
+        )
         builder.add_node(
             "hypothesis_generation",
             _build_hypothesis_node(hypothesis_model or supervisor_model),
@@ -265,6 +402,11 @@ def build_investigation_graph(
         )
         builder.add_node("source_request", _make_source_request)
         builder.add_node("finish", _finish_supervision)
+        if evidence_sources is not None:
+            builder.add_node(
+                "collect_external_evidence",
+                lambda state: _collect_external_evidence(state, evidence_sources),
+            )
         if source_root is not None:
             builder.add_node(
                 "code_context",
@@ -272,7 +414,11 @@ def build_investigation_graph(
             )
             builder.add_node("append_code_evidence", _append_code_evidence)
         builder.add_edge("build_evidence", "correlate_evidence")
-        builder.add_edge("correlate_evidence", "supervisor")
+        builder.add_conditional_edges(
+            "correlate_evidence",
+            _route_after_correlation,
+            {"report": "report", "supervisor": "supervisor"},
+        )
         route_map = {
             "source_request": "source_request",
             "finish": "finish",
@@ -280,9 +426,11 @@ def build_investigation_graph(
         }
         if source_root is not None:
             route_map["code_context"] = "code_context"
+        if evidence_sources is not None:
+            route_map["collect_external_evidence"] = "collect_external_evidence"
         builder.add_conditional_edges(
             "supervisor",
-            lambda state: _route_supervisor(state, source_root),
+            lambda state: _route_supervisor(state, source_root, evidence_sources),
             route_map,
         )
         builder.add_edge("source_request", "report")
@@ -293,6 +441,8 @@ def build_investigation_graph(
         if source_root is not None:
             builder.add_edge("code_context", "append_code_evidence")
             builder.add_edge("append_code_evidence", "correlate_evidence")
+        if evidence_sources is not None:
+            builder.add_edge("collect_external_evidence", "correlate_evidence")
 
     return builder.compile()
 
@@ -305,6 +455,9 @@ def get_investigation_graph_mermaid(
     source_root: str | Path | None = None,
     hypothesis_model: BaseChatModel | None = None,
     verifier_model: BaseChatModel | None = None,
+    intake_model: BaseChatModel | None = None,
+    max_investigation_rounds: int = 3,
+    evidence_sources: EvidenceSourceRegistry | None = None,
 ) -> str:
     """Return Mermaid source for the configured LangGraph without running it."""
     graph = build_investigation_graph(
@@ -312,6 +465,9 @@ def get_investigation_graph_mermaid(
         source_root,
         hypothesis_model,
         verifier_model,
+        intake_model,
+        max_investigation_rounds,
+        evidence_sources,
     )
     return graph.get_graph().draw_mermaid()
 
@@ -326,26 +482,53 @@ def analyze_incident(
     source_root: str | Path | None = None,
     hypothesis_model: BaseChatModel | None = None,
     verifier_model: BaseChatModel | None = None,
+    intake_model: BaseChatModel | None = None,
+    correlation_window_seconds: int = 60,
+    incident_description: str | None = None,
+    incident_context: IncidentContext | None = None,
+    max_investigation_rounds: int = 3,
+    evidence_sources: EvidenceSourceRegistry | None = None,
 ) -> InvestigationState:
     """Run analyzers and, when configured, route the next investigation step."""
     if "code" in (available_sources or []) and source_root is None:
         raise ValueError("A source_root is required to enable the code source.")
+    if not 0 <= correlation_window_seconds <= 300:
+        raise ValueError("correlation_window_seconds must be between 0 and 300.")
+    if not 1 <= max_investigation_rounds <= 5:
+        raise ValueError("max_investigation_rounds must be between 1 and 5.")
     graph = (
         investigation_graph
-        if supervisor_model is None
+        if supervisor_model is None and intake_model is None
         else build_investigation_graph(
             supervisor_model,
             source_root,
             hypothesis_model,
             verifier_model,
+            intake_model,
+            max_investigation_rounds,
+            evidence_sources,
         )
     )
     return graph.invoke(
         {
+            "incident_description": incident_description,
+            "incident_context": incident_context or {},
             "log_text": log_text,
             "log_source_reference": log_source_reference,
             "stack_trace_text": stack_trace_text,
             "stack_trace_source_reference": stack_trace_source_reference,
             "available_sources": available_sources or [],
+            "used_sources": [],
+            "attempted_sources": [],
+            "allowed_tools": [
+                source_name
+                for source_name in evidence_sources.source_names
+                if source_name in (available_sources or [])
+            ]
+            if evidence_sources is not None
+            else [],
+            "investigation_round": 0,
+            "max_investigation_rounds": max_investigation_rounds,
+            "correlation_window_seconds": correlation_window_seconds,
         }
     )

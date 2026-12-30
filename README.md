@@ -80,6 +80,7 @@ is called through the Python API shown below.
 - **Orchestration:** LangGraph
 - **Model integration:** LangChain and `langchain-openai` (OpenAI-compatible
   providers, including the configured Groq-compatible endpoint)
+- **Local web app:** FastAPI and Uvicorn
 - **Dependencies and environment:** `uv`
 - **Tests:** Python `unittest`
 
@@ -103,6 +104,33 @@ Run the standalone deterministic log analyzer:
 uv run python main.py
 uv run python main.py "samples/incidents/application logs/no_err.log"
 ```
+
+## Use the Local Web App
+
+Start the app from the repository root:
+
+```powershell
+uv run uvicorn rootlens_ai.web:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000` and complete the first-run setup: choose an
+environment, select evidence sources, and optionally upload a project ZIP
+(20 MB maximum). Uploaded project files are extracted into temporary local
+storage for read-only source context until the server process stops; they are
+not executed. GitHub, database, network-log, and deployment-history
+integrations are not available yet and are shown as disconnected. You can
+still start an investigation using pasted logs and stack traces.
+
+The default run is deterministic and stays local. To use the configured
+external model, set `GROQ_API_KEY` (or `ROOTLENS_AI_API_KEY`) in the server
+environment and explicitly check **Use external AI for investigation**.
+The optional model also accepts `ROOTLENS_AI_BASE_URL` and `ROOTLENS_AI_MODEL`.
+The app is intended for local use and has no authentication; do not expose it
+to a network. Do not paste secrets or private incident data unless approved
+for that provider.
+
+The UI uses `GET /api/health` and `POST /api/investigations`. The POST accepts
+the form fields as JSON and returns the structured investigation report.
 
 ## Run an Investigation
 

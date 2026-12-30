@@ -34,10 +34,16 @@ developers of all experience levels.
    uv run python main.py
    ```
 
-   The optional LangChain model integration requires an approved provider
-   configuration. Never commit API keys.
+6. To start the local web app:
 
-There is currently no frontend or FastAPI server in this repository.
+   ```powershell
+   uv run uvicorn rootlens_ai.web:app --host 127.0.0.1 --port 8000
+   ```
+
+   Open `http://127.0.0.1:8000`. Deterministic analysis is the default.
+   External model use requires server-side provider configuration and explicit
+   opt-in in the UI. Never commit API keys.
+
 Database, network, and MCP connectors are not implemented.
 
 ## Finding Issues
